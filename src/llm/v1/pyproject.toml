@@ -4,7 +4,20 @@ version = "0.1.0"
 description = "Minimal from-scratch GPT: text prediction model plus a chat fine-tune"
 requires-python = ">=3.10"
 dependencies = [
-    "torch",        # CUDA build from PyPI on Linux; CPU-only: see README
+    "torch",        # Windows: CUDA wheel via [tool.uv.sources]; Linux: PyPI (CUDA build)
     "tokenizers",
     "numpy",
 ]
+
+# Windows PyPI torch is CPU-only, so take the CUDA 13.0 build from the PyTorch index
+# (works with drivers reporting CUDA 13.0+). Linux uses PyPI, whose default wheel is CUDA.
+# macOS also uses PyPI (CPU/MPS). Without a GPU, any build still runs on CPU.
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu130", marker = "sys_platform == 'win32'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
