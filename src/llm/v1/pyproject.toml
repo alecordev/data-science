@@ -1,0 +1,10 @@
+[project]
+name = "llm-v1"
+version = "0.1.0"
+description = "Minimal from-scratch GPT: text prediction model plus a chat fine-tune"
+requires-python = ">=3.10"
+dependencies = [
+    "torch",        # CUDA build from PyPI on Linux; CPU-only: see README
+    "tokenizers",
+    "numpy",
+]

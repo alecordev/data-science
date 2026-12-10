@@ -1,0 +1,19 @@
+[project]
+name = "aigenerated"
+version = "0.1.0"
+description = "Small PyTorch learning examples that run on CPU"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas",
+    "scikit-learn>=1.7.2",
+    "torch",
+]
+
+# Install the CPU-only build of PyTorch, which skips the large CUDA libraries.
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
