@@ -5,8 +5,8 @@ All commands run from `src/llm/v1/`. Prefix with `uv run` (or activate `.venv`).
 ## First-time setup
 Use once per machine.
 ```bash
-uv sync
-# Driver too old for the default CUDA wheel? Install a matching one:
+uv sync   # Windows gets the CUDA 13.0 wheel (pyproject.toml); Linux gets PyPI's CUDA wheel; no GPU: runs on CPU
+# Driver too old for CUDA 13 (Windows) or the default wheel (Linux)? Install a matching one:
 uv pip install --torch-backend cu126 torch
 python -c "import torch; print(torch.cuda.is_available())"   # check the GPU is visible
 ```
@@ -93,7 +93,7 @@ scp -r user@gpu-box:path/to/src/llm/v1/artifacts/chat  artifacts/
 | `Missing sft data` | Run `make_sft.py` or add `sft/*.jsonl` and `sft/val.jsonl`. |
 | `FileNotFoundError` for `meta.json` or `train.bin` | Run `preprocessing.py`. |
 | CUDA out of memory | Lower `--batch-size`. |
-| `torch.cuda.is_available()` is False | Driver or wheel mismatch: see first-time setup. Training still runs on CPU, slowly. |
+| `torch.cuda.is_available()` is False | Driver or wheel mismatch: see first-time setup. On Windows check `uv run python -c "import torch;print(torch.__version__, torch.version.cuda)"`: it must say `+cu130`, not `+cpu`. If not, `uv sync --reinstall-package torch`. Training still runs on CPU, slowly. |
 | Loss is `nan` on an older GPU | Try `--device cpu` for a few steps to compare, and report it. fp16 is used on cards without bfloat16. |
 | Validation loss rises while training loss falls | Overfitting. The best checkpoint is kept automatically; use fewer steps, more text or more dropout (`config.py`). |
 | Chat answers are gibberish or off-topic | Expected for a small model on a small corpus. Add chat examples, train longer, or use a larger preset. |

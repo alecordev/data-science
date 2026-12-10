@@ -9,7 +9,7 @@ Two models from one codebase, runs on CPU or CUDA (picked automatically):
 
 ```bash
 cd src/llm/v1
-uv sync                      # PyPI torch: CUDA build on Linux, also runs on CPU
+uv sync                      # Windows: CUDA 13.0 torch from the PyTorch index; Linux: PyPI (CUDA build); macOS: CPU/MPS. All run on CPU too
 # if your NVIDIA driver is too old for the default wheel, pick a matching one, e.g.:
 # uv pip install --torch-backend cu126 torch
 ```

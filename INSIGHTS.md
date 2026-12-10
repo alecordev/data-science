@@ -348,3 +348,9 @@ These points come from general knowledge, not from measurements.
 - **Scale matters:** about 60,000 words is roughly 80,000 tokens, which is under 1% of the corpus a Chinchilla-style budget calls for even at a few million parameters. At that size it shifts style and vocabulary slightly but cannot teach broad knowledge.
 - **Risks at scale:** training repeatedly on a model's own output can narrow the distribution and lose rare content (often called model collapse). Keeping real human text as the majority of the mix, and de-duplicating near-identical synthetic documents, reduces this.
 - **Validation:** hold out whole documents, and consider reporting loss separately on real and synthetic held-out text, since a mixed validation set hides which source the model fits better.
+
+### Getting a CUDA build of PyTorch with uv
+
+- On Windows, the default PyPI `torch` wheel is CPU-only (`torch.__version__` ends in `+cpu`, `torch.version.cuda` is `None`). On Linux the PyPI wheel is a CUDA build. CUDA wheels for Windows live on the PyTorch index (`download.pytorch.org/whl/cuXXX`).
+- uv selects an index per platform with `[tool.uv.sources]` plus a marker (`sys_platform == 'win32'`) and an `explicit = true` `[[tool.uv.index]]`; other platforms keep PyPI. The lockfile must be regenerated, otherwise `uv sync` keeps the old build.
+- The wheel bundles its CUDA runtime, so only the NVIDIA driver is needed, not the CUDA Toolkit. Pick an index whose CUDA major version the driver supports (a driver reporting 13.1 can run cu130 wheels). The newest torch release may not exist on every CUDA index, so the resolver can pick an older torch there.
