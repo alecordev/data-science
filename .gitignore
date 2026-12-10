@@ -173,3 +173,9 @@ lightning_logs/
 *.keras
 *.h5
 eval_results.txt
+
+# src/llm/v1 (generated or downloaded locally)
+src/llm/v1/raw_docs/
+src/llm/v1/docs/
+src/llm/v1/artifacts/
+src/llm/v1/.venv/
