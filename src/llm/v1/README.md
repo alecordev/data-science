@@ -1,5 +1,7 @@
 # llm/v1: a minimal GPT trained from scratch
 
+> A newer iteration with more data, a larger model and instruction tuning is in `../v2/`. This version is kept as is.
+
 Two models from one codebase, runs on CPU or CUDA (picked automatically):
 
 1. **base** (`artifacts/base/`): predicts the next token. Continues text, does not follow instructions.
@@ -17,8 +19,8 @@ uv sync                      # Windows: CUDA 13.0 torch from the PyTorch index; 
 ## Pipeline
 
 ```bash
-uv run python download_reference.py   # ~50 public-domain books from Project Gutenberg -> raw_docs/ (~40 MB)
-uv run python preprocessing.py        # raw_docs/ -> docs/ (clean text) -> tokenizer + token streams
+uv run python download_reference.py   # ~50 public-domain books from Project Gutenberg -> ../data/raw_docs/ (~40 MB)
+uv run python preprocessing.py        # ../data/raw_docs/ -> docs/ (clean text) -> tokenizer + token streams
 uv run python train.py --stage base   # -> artifacts/base/
 uv run python make_sft.py             # starter chat data -> sft/
 uv run python train.py --stage chat   # -> artifacts/chat/
@@ -28,10 +30,10 @@ uv run python inference.py --model base --prompt "It was a dark and stormy night
 uv run python inference.py --model chat
 ```
 
-Use your own text instead: put `.txt`, `.md` or `.html` files in `raw_docs/` and run `preprocessing.py`
+Use your own text instead: put `.txt`, `.md` or `.html` files in `../data/raw_docs/` and run `preprocessing.py`
 (PDFs are not supported; convert them to text first).
 
-`preprocessing.py` reads both `raw_docs/` and `synthetic_docs/`. The latter holds 100 short articles written by Claude
+`preprocessing.py` reads both `../data/raw_docs/` and `../data/synthetic_docs/`. The latter holds 100 short articles and 70 book chapters (five books) written by Claude
 (about 59,000 words: history, technology, psychology, philosophy, geography, science; filenames end in `-ai-generated.md`).
 They add modern vocabulary and encyclopaedic prose to the 19th-century books, but they are only about 4% of the tokens, and
 they were not fact-checked line by line. Delete the folder, or add more files, and rerun `preprocessing.py` to change the mix.
@@ -52,8 +54,8 @@ they were not fact-checked line by line. Delete the folder, or add more files, a
 ## Folders
 
 ```
-raw_docs/    input files (ignored by git)          docs/        cleaned text (ignored)
-synthetic_docs/  100 AI-written markdown articles (tracked)
+../data/raw_docs/    input files (ignored by git)          docs/        cleaned text (ignored)
+../data/synthetic_docs/  170 AI-written markdown files (tracked)
 sft/         chat examples, JSONL (tracked)        artifacts/   everything produced by training (ignored)
 artifacts/tokenizer/   tokenizer.json              artifacts/tokens/   train.bin, val.bin, meta.json
 artifacts/base/ , artifacts/chat/   model.pt, config.json (architecture, metrics, loss history), tokenizer.json

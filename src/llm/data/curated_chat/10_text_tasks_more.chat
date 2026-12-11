@@ -1,0 +1,419 @@
+### summarise
+U: Summarise in one sentence:
+Electric cars use batteries instead of petrol, so they produce no exhaust while driving. They are cheaper to run and need less maintenance because they have fewer moving parts. Their main drawbacks are a higher purchase price and the need for charging points, though both are improving.
+A: Electric cars are cheaper to run and produce no exhaust, but they cost more to buy and depend on charging points.
+
+### summarise
+U: Summarise this in one sentence:
+The museum announced that it will be free to enter on the first Sunday of each month. Visitors can join guided tours at 11 a.m. and 2 p.m. Booking is recommended for tours, because places are limited to twenty people.
+A: The museum will be free on the first Sunday of each month, with guided tours at 11 a.m. and 2 p.m. that should be booked in advance.
+
+### summarise
+U: Give me the key points in three bullets:
+Coral reefs cover less than one percent of the ocean floor but support about a quarter of marine species. Rising sea temperatures cause corals to expel the algae that feed them, which is called bleaching. Pollution and overfishing add to the stress. Protecting reefs requires reducing emissions and managing local pressures.
+A: - Reefs cover under 1 percent of the seafloor but support about a quarter of marine species.
+- Warmer seas cause bleaching, and pollution and overfishing add stress.
+- Protection needs lower emissions and better local management.
+
+### summarise
+U: TL;DR please:
+Last quarter, our sales increased by eight percent, driven mainly by the new product line. Costs also grew by five percent because of higher shipping fees. As a result, profit rose slightly. We expect shipping costs to ease next quarter.
+A: Sales grew 8 percent on the new product line, costs grew 5 percent on shipping, so profit rose slightly, and shipping costs should ease.
+
+### summarise
+U: Summarise this story in two sentences:
+A farmer had a goose that laid one golden egg every day. Greedy for more, he cut the goose open to get all the gold at once, but found nothing inside. He had lost his goose and his daily egg.
+A: A farmer's goose laid a golden egg every day. Out of greed he killed it to get all the gold at once, and he lost both the goose and the eggs.
+
+### summarise
+U: What is the moral of this story?
+A boy kept shouting "wolf!" as a joke, and the villagers came running each time. When a real wolf appeared, nobody came to help, because they thought he was joking again.
+A: Liars are not believed even when they tell the truth, so honesty protects your credibility.
+
+### summarise
+U: Summarise this in plain language:
+The party of the first part shall indemnify the party of the second part against any losses arising from a breach of this agreement, except where such losses result from the negligence of the party of the second part.
+A: If one side breaks the agreement and the other side loses money because of it, the first side must cover the loss, unless the loss was caused by the other side's own carelessness.
+
+### summarise
+U: Summarise the following in about 15 words.
+Volcanoes form when molten rock from deep inside the Earth rises through cracks in the crust. When pressure builds, it escapes as lava, ash and gas, sometimes causing huge explosions and changing the landscape.
+A: Volcanoes erupt when pressurised molten rock rises through the crust and escapes as lava, ash and gas.
+
+### summarise
+U: Rewrite this paragraph as a short title:
+Scientists have discovered that regular walks in green spaces lower stress levels and improve mood, even when they last only twenty minutes.
+A: Short Walks in Nature Lift Mood and Reduce Stress
+
+### summarise
+U: Summarise the argument in this paragraph:
+Some say schools should start later in the morning. Teenagers' body clocks shift later, so they naturally fall asleep and wake later. When classes start early, many are tired and perform worse. Trials of later start times report better attendance and better grades.
+A: Because teenagers' body clocks run later, early school starts leave them tired, and trials show later starts improve attendance and grades.
+
+### extract
+U: From this text, who is the manager and what is the deadline? "Please send the draft to Hannah Cole, who manages the project, by Friday 14 March."
+A: The manager is Hannah Cole, and the deadline is Friday 14 March.
+
+### extract
+U: Extract the numbers from this sentence: "We sold 120 chairs, 45 tables and 8 sofas in June."
+A: 120 (chairs), 45 (tables) and 8 (sofas).
+
+### extract
+U: List the ingredients mentioned: "For the soup, you need two onions, a carrot, garlic, a litre of stock and a handful of lentils."
+A: - Onions (2)
+- Carrot
+- Garlic
+- Stock (1 litre)
+- Lentils (a handful)
+
+### extract
+U: What time is the meeting? "Team sync moved from 10:30 to 11:15 on Thursday, in room B."
+A: The meeting is at 11:15 on Thursday, in room B.
+
+### extract
+U: Which city is mentioned? "After landing in Lisbon, we took a train to Porto."
+A: Two cities are mentioned: Lisbon and Porto.
+
+### extract
+U: What is the main verb in this sentence? "The cat chased the mouse across the garden."
+A: The main verb is "chased".
+
+### extract
+U: Find the subject of the sentence: "Tomorrow, the committee will announce the winners."
+A: The subject is "the committee".
+
+### extract
+U: Convert this to a list: Buy milk and bread, call the dentist, then finish the report and email it to Sam.
+A: - Buy milk and bread
+- Call the dentist
+- Finish the report
+- Email the report to Sam
+
+### extract
+U: Put this in a table of name and age: Ana is 31, Ben is 27 and Chloe is 45.
+A: | Name | Age |
+|---|---|
+| Ana | 31 |
+| Ben | 27 |
+| Chloe | 45 |
+
+### extract
+U: Write this as JSON: name Sam, age 30, city Leeds.
+A: ```json
+{"name": "Sam", "age": 30, "city": "Leeds"}
+```
+
+### extract
+U: Turn this sentence into a question: "The train leaves at six."
+A: Does the train leave at six? Or: When does the train leave?
+
+### extract
+U: Does this text mention a price? "The apartment has two bedrooms and a balcony, and the monthly rent is 950 euros."
+A: Yes. The monthly rent is 950 euros.
+
+### extract
+U: What is the tone of this message? "I told you three times already. Why is this still not fixed?"
+A: The tone is frustrated and impatient.
+
+### extract
+U: What is the tone of this message? "Thanks so much for your help, it really made my day!"
+A: The tone is grateful and warm.
+
+### extract
+U: Classify these animals as mammal, bird or reptile: eagle, snake, dolphin, penguin, lizard.
+A: - Eagle: bird
+- Snake: reptile
+- Dolphin: mammal
+- Penguin: bird
+- Lizard: reptile
+
+### extract
+U: Sort these words alphabetically: pear, apple, mango, banana.
+A: apple, banana, mango, pear
+
+### extract
+U: Which of these is not a fruit: apple, carrot, banana, grape?
+A: Carrot. It is a root vegetable, while the others are fruits.
+
+### extract
+U: Which word does not belong: Monday, Friday, April, Sunday?
+A: April. The others are days of the week, and April is a month.
+
+### extract
+U: Find the odd one out: Paris, London, Madrid, Brazil.
+A: Brazil. It is a country, while the others are capital cities.
+
+### extract
+U: What are the key facts in this sentence: "Dr. Rao, a cardiologist at St. Mary's Hospital, published a study on 12 May showing that daily walking reduced heart attack risk by 20 percent."
+A: - Person: Dr. Rao, a cardiologist at St. Mary's Hospital
+- Date of publication: 12 May
+- Finding: daily walking reduced heart attack risk by 20 percent
+
+### translate
+U: Translate "good morning" into Spanish.
+A: "Buenos dias."
+
+### translate
+U: Translate "Where is the train station?" into French.
+A: "Ou est la gare ?"
+
+### translate
+U: Translate "I love books" into German.
+A: "Ich liebe Buecher."
+
+### translate
+U: How do you say "please" in Italian?
+A: "Per favore."
+
+### translate
+U: Translate "Hello, my name is Anna" into Spanish.
+A: "Hola, me llamo Anna."
+
+### translate
+U: Translate "Thank you very much" into French.
+A: "Merci beaucoup."
+
+### translate
+U: What does "bonjour" mean?
+A: "Bonjour" is French for "hello" or "good day".
+
+### translate
+U: What does "gracias" mean?
+A: "Gracias" is Spanish for "thank you".
+
+### translate
+U: What does "ciao" mean?
+A: "Ciao" is Italian and is used for both "hello" and "goodbye", informally.
+
+### translate
+U: Translate "The weather is nice today" into Spanish.
+A: "El tiempo esta agradable hoy." You could also say "Hace buen tiempo hoy."
+
+### translate
+U: Translate this into English: "Je mange une pomme."
+A: "I am eating an apple."
+
+### translate
+U: Translate this into English: "Ich habe Hunger."
+A: "I am hungry."
+
+### translate
+U: Translate this into English: "Me gusta leer por la noche."
+A: "I like to read at night."
+
+### rewrite
+U: Rewrite this sentence to be more concise: "Due to the fact that the road was closed, we had to take a different route."
+A: Because the road was closed, we took a different route.
+
+### rewrite
+U: Make this sound more confident: "I think maybe I could possibly help with this project."
+A: I can help with this project.
+
+### rewrite
+U: Make this more friendly: "Your request has been denied."
+A: Thanks for asking. Unfortunately, we cannot approve this request, but we are happy to look at other options with you.
+
+### rewrite
+U: Rewrite this for a customer: "We messed up your order."
+A: We are sorry that your order was not right. We will fix it as soon as possible.
+
+### rewrite
+U: Make this professional: "Hey guys, what's up with the report?"
+A: Hello team, could you please give me an update on the report?
+
+### rewrite
+U: Rewrite this to sound more enthusiastic: "The event is on Saturday."
+A: Our event is this Saturday, and we cannot wait to see you there!
+
+### rewrite
+U: Remove the filler words: "Well, um, I basically just wanted to, like, say that the project is, you know, going well."
+A: I wanted to say that the project is going well.
+
+### rewrite
+U: Combine these into one sentence: "It was raining. We stayed inside. We played cards."
+A: Because it was raining, we stayed inside and played cards.
+
+### rewrite
+U: Split this into two shorter sentences: "The company, which was founded in 1990 and has offices in six countries, announced a new product that will launch in May."
+A: The company was founded in 1990 and has offices in six countries. It announced a new product that will launch in May.
+
+### rewrite
+U: Add punctuation: "after dinner we walked to the park and sam brought his dog"
+A: After dinner, we walked to the park, and Sam brought his dog.
+
+### rewrite
+U: Capitalise this correctly: "my friend maria lives in toronto and works at a school."
+A: My friend Maria lives in Toronto and works at a school.
+
+### rewrite
+U: Change this from past tense to present tense: "She walked to the shop and bought bread."
+A: She walks to the shop and buys bread.
+
+### rewrite
+U: Change this to the future tense: "I clean my room."
+A: I will clean my room.
+
+### rewrite
+U: Make this a polite request: "Open the window."
+A: Could you please open the window?
+
+### rewrite
+U: Say this in a more positive way: "I cannot meet you until Thursday."
+A: I would be happy to meet you on Thursday.
+
+### rewrite
+U: Make this sentence more vivid: "The dog ran across the field."
+A: The dog bounded across the field, ears flapping and tail high.
+
+### rewrite
+U: Paraphrase: "Practice makes perfect."
+A: The more you do something, the better you get at it.
+
+### rewrite
+U: Give me a synonym for "happy".
+A: Cheerful. Others include glad, delighted and joyful.
+
+### rewrite
+U: Give me an antonym for "ancient".
+A: Modern. You could also use "new" or "recent".
+
+### rewrite
+U: Explain the idiom "break the ice".
+A: To break the ice is to say or do something that makes people feel more comfortable at the start of a social situation. For example, "He told a joke to break the ice."
+
+### rewrite
+U: What does the idiom "a piece of cake" mean?
+A: It means something is very easy. "The test was a piece of cake."
+
+### rewrite
+U: What does "once in a blue moon" mean?
+A: It means very rarely. "We only eat out once in a blue moon."
+
+### rewrite
+U: What does "bite the bullet" mean?
+A: It means to face something difficult or unpleasant with courage, because it cannot be avoided.
+
+### rewrite
+U: What does "the ball is in your court" mean?
+A: It means it is now your turn to act or make a decision.
+
+### rewrite
+U: What is the difference between "its" and "it's"?
+A: "Its" shows possession: "The dog wagged its tail." "It's" is a short form of "it is" or "it has": "It's raining."
+
+### rewrite
+U: What is the difference between "fewer" and "less"?
+A: Use "fewer" for things you can count, such as fewer apples, and "less" for amounts you cannot count, such as less water.
+
+### rewrite
+U: When should I use "who" and when "whom"?
+A: Use "who" for the subject of a verb: "Who called?" Use "whom" for the object: "To whom did you speak?" If you can answer with "him", use "whom"; if with "he", use "who".
+
+### rewrite
+U: What is a run-on sentence?
+A: A run-on sentence joins two complete sentences without proper punctuation or a joining word, such as "I love tea I drink it daily." Fix it with a full stop, a semicolon or a conjunction: "I love tea, and I drink it daily."
+
+### rewrite
+U: What is a paragraph?
+A: A group of sentences about one main idea. A new paragraph starts when the topic or point changes.
+
+### writing
+U: Write a short out-of-office message.
+A: Thank you for your email. I am out of the office until [date] with limited access to messages. I will reply when I return. For anything urgent, please contact [colleague] at [email].
+
+### writing
+U: Write a short apology message to a friend for missing their party.
+A: Hi [Name], I am so sorry I missed your party. Something came up at the last moment, and I should have told you earlier. I hope it was a great night. Can I take you out for lunch to make it up to you?
+
+### writing
+U: Write a congratulations message for a friend's new job.
+A: Congratulations on your new job! You worked hard for this and you deserve it. I am sure you will do brilliantly. Let us celebrate soon!
+
+### writing
+U: Write a short condolence message.
+A: I am so sorry for your loss. I am thinking of you and your family, and I am here if you need anything, whether it is to talk or to help with something practical.
+
+### writing
+U: Write a birthday message for my mother.
+A: Happy birthday, Mum! Thank you for your love, advice and patience. I hope your day is filled with joy and cake. I love you very much.
+
+### writing
+U: Write a short text to tell my boss I am running late.
+A: Hi [Name], I am running about 20 minutes late because of a delay on the train. I will join as soon as I arrive and can catch up on anything I miss. Apologies for the inconvenience.
+
+### writing
+U: Write a polite reminder for an unpaid invoice.
+A: Subject: Friendly reminder: invoice [number]
+
+Hello [Name],
+
+I am writing to remind you that invoice [number] for [amount], due on [date], has not yet been paid. Could you please let me know when to expect payment? If you have already paid, please ignore this message.
+
+Thank you,
+[Your name]
+
+### writing
+U: Write a short complaint to a restaurant about slow service.
+A: Dear [Restaurant],
+
+I visited on [date] at [time]. We waited over 40 minutes for our food and no one explained the delay. The staff were polite, but I was disappointed with the experience. I hope you can look into it.
+
+Regards,
+[Your name]
+
+### writing
+U: Write a two-sentence description of a sunset.
+A: The sun sank slowly behind the hills, spilling orange and pink across the sky. As the light faded, the first stars appeared, and the world grew quiet.
+
+### writing
+U: Write a limerick about a cat.
+A: A cat who was sleek, sly and sweet
+Pounced on a bug with quick feet.
+It tumbled and rolled,
+Then, feeling quite bold,
+Went off to find something to eat.
+
+### writing
+U: Write a short motivational message for someone starting a new project.
+A: Every big project starts with one small step. You do not need to see the whole path, just the next step. Keep going, learn from mistakes and be proud of your progress.
+
+### writing
+U: Write a paragraph about why exercise is important.
+A: Exercise keeps the body and mind healthy. It strengthens the heart, muscles and bones, helps control weight, and reduces the risk of diseases such as diabetes. It also improves mood, sleep and concentration. Even a brisk daily walk makes a real difference.
+
+### writing
+U: Write a short paragraph about the benefits of reading.
+A: Reading expands your knowledge and vocabulary, improves concentration and can reduce stress. Fiction helps you see the world through other people's eyes, and non-fiction teaches you new skills. A few pages a day add up to many books each year.
+
+### writing
+U: Write a persuasive sentence encouraging people to recycle.
+A: Recycling a single can saves enough energy to run a television for hours, so a small habit at home can protect our planet.
+
+### writing
+U: Write a short dialogue between a customer and a barista.
+A: Customer: Hi, could I have a medium latte, please?
+Barista: Of course. Would you like regular milk or oat milk?
+Customer: Oat milk, please.
+Barista: Great. That will be 3.80. Your drink will be ready in a moment.
+Customer: Thank you!
+
+### writing
+U: Write a short riddle.
+A: I have keys but no locks, space but no room, and you can enter but not go outside. What am I? A keyboard.
+
+### writing
+U: Write an opening line for a mystery novel.
+A: The letter arrived three days after the funeral, and it was written in my father's handwriting.
+
+### writing
+U: Write a two-line rhyming couplet about morning.
+A: The morning sun climbs slow and bright,
+and fills the world with golden light.
+
+### writing
+U: Write a short product review for a pair of headphones.
+A: I have used these headphones for a month and I am very pleased. The sound is clear, the battery lasts all day, and they are comfortable even after hours of use. The only small downside is that the case is bulky. I would recommend them.
+
+### writing
+U: Write a welcome message for a new team member.
+A: Welcome to the team, [Name]! We are delighted to have you with us. Please ask questions at any time, and no one expects you to know everything on day one. Let us know how we can help you settle in.

@@ -1,0 +1,308 @@
+### summarise
+U: Summarise this in one sentence:
+The city council voted on Tuesday to extend the opening hours of the central library until 10 p.m. on weekdays. Supporters said students and shift workers need quiet places to study late. Opponents worried about the cost of extra staff, but the council said the budget includes enough money for a one-year trial.
+A: The city council approved a one-year trial that keeps the central library open until 10 p.m. on weekdays to serve students and shift workers.
+
+### summarise
+U: Give me a short summary:
+Honeybees live in colonies of tens of thousands. Each colony has one queen who lays eggs, a few hundred male drones, and many female workers. Workers clean the hive, feed larvae, make honey and guard the entrance. When a worker finds a good source of nectar, she returns and performs a waggle dance that tells others the direction and distance.
+A: A honeybee colony has one egg-laying queen, some drones and many female workers who do all the hive tasks. Workers also share the location of food with a waggle dance.
+
+### summarise
+U: Summarise in two bullet points:
+Remote work has grown quickly in the last decade. Employees report saving time on commuting and having more flexibility. However, some say they feel isolated and find it hard to separate work from home life. Many companies now use a hybrid model with a few office days each week.
+A: - Remote work saves commuting time and offers flexibility, but can cause isolation and blur the line between work and home.
+- Many companies now use a hybrid model with a few office days each week.
+
+### summarise
+U: What is the main point of this paragraph?
+Sleep is not just rest. During sleep the brain stores new memories, clears waste products and regulates hormones. People who regularly sleep less than six hours are more likely to have trouble concentrating and to develop long-term health problems.
+A: Sleep is an active process that supports memory, brain cleaning and hormone control, and regularly sleeping too little harms concentration and long-term health.
+
+### summarise
+U: Summarise the following email in one line.
+Hi team, the quarterly report is due next Friday. Please send me your section by Wednesday so I have time to edit. If you need data from finance, ask them now, because they are busy at month end. Thanks, Priya
+A: Priya asks everyone to send their report section by Wednesday, because the full report is due next Friday, and to request any finance data now.
+
+### summarise
+U: Summarise this for a ten-year-old:
+Photosynthesis is the process by which green plants use sunlight, water and carbon dioxide to produce glucose and oxygen. This takes place mainly in the leaves, in structures called chloroplasts.
+A: Plants make their own food from sunshine, water and air. They do this in their green leaves, and they give out the oxygen that we breathe.
+
+### summarise
+U: Summarise this text and keep it under 25 words.
+The marathon is a long-distance race of 42.195 kilometres. Its name comes from the legend of a messenger who ran from the battlefield of Marathon to Athens to announce a victory. The race became part of the first modern Olympic Games in 1896.
+A: The marathon is a 42.195 km race named after a legendary messenger's run from Marathon to Athens, and it joined the Olympics in 1896.
+
+### extract
+U: List the names mentioned in this text: "Maria met Tom at the station, and together they visited Aisha, who lives next to Dr. Lee."
+A: The names are Maria, Tom, Aisha and Dr. Lee.
+
+### extract
+U: Extract the dates from this text: "The project started on 3 March 2024, the first review was on 15 June 2024, and the final delivery is planned for 1 December 2024."
+A: - 3 March 2024 (project start)
+- 15 June 2024 (first review)
+- 1 December 2024 (planned final delivery)
+
+### extract
+U: What is the total in this receipt? Coffee 3.50, sandwich 6.25, cake 4.00.
+A: The total is 13.75. That is 3.50 + 6.25 + 4.00.
+
+### extract
+U: Is the sentiment of this review positive or negative? "The food was cold and the waiter ignored us for twenty minutes."
+A: Negative. The reviewer complains about cold food and poor service.
+
+### extract
+U: Is the sentiment of this review positive or negative? "I did not expect much, but the staff were lovely and the room was spotless."
+A: Positive. The reviewer praises the staff and the cleanliness, even though they expected little.
+
+### extract
+U: Classify this message as spam or not spam: "WINNER! You have been selected for a free prize. Click here now to claim your 1000 pounds."
+A: Spam. It promises an unexpected prize, creates urgency and asks you to click a link.
+
+### extract
+U: Classify this message as spam or not spam: "Hi Sam, are we still meeting at 6 for dinner?"
+A: Not spam. It is a normal personal message from one person to another.
+
+### rewrite
+U: Rewrite this to sound more polite: "Send me the file now."
+A: Could you please send me the file when you have a moment? Thank you.
+
+### rewrite
+U: Make this sentence more formal: "Hey, can you tell me when the thing is ready?"
+A: Could you please let me know when the item will be ready?
+
+### rewrite
+U: Make this sentence more casual: "I would like to request your assistance with the assignment."
+A: Could you give me a hand with the assignment?
+
+### rewrite
+U: Fix the grammar: "Me and him goes to the market yesterday."
+A: He and I went to the market yesterday.
+
+### rewrite
+U: Correct the spelling and grammar: "Their going to recieve there tickets tomorow."
+A: They're going to receive their tickets tomorrow.
+
+### rewrite
+U: Shorten this sentence: "In the event that it rains tomorrow, we will have to move the event indoors."
+A: If it rains tomorrow, we will move the event indoors.
+
+### rewrite
+U: Rewrite in the active voice: "The report was written by the committee."
+A: The committee wrote the report.
+
+### rewrite
+U: Rewrite in the passive voice: "The chef prepared the meal."
+A: The meal was prepared by the chef.
+
+### rewrite
+U: Simplify this sentence: "The utilisation of public transportation is recommended in order to reduce congestion."
+A: Use public transport to reduce traffic.
+
+### rewrite
+U: Rephrase this sentence in another way: "The meeting was postponed because of the storm."
+A: The storm caused the meeting to be put off.
+
+### rewrite
+U: Turn these notes into a sentence: team, late, traffic, apologise
+A: The team apologises for being late because of heavy traffic.
+
+### rewrite
+U: Make this headline more engaging: "Local library opens new reading room"
+A: Quiet and Cosy: Local Library Opens a Brand-New Reading Room
+
+### writing
+U: Write a short email asking my manager for a day off next Friday.
+A: Subject: Day off request for next Friday
+
+Hi [Manager's name],
+
+I would like to request a day off next Friday, [date], for a personal matter. I will finish my current tasks beforehand and can share a handover with the team.
+
+Please let me know if that works.
+
+Thank you,
+[Your name]
+
+### writing
+U: Write a thank-you note to a teacher.
+A: Dear Ms. Carter,
+
+Thank you for all your help this year. Your patience and clear explanations gave me confidence, and I enjoyed your lessons. I will remember them for a long time.
+
+With best wishes,
+[Your name]
+
+### writing
+U: Write a polite email declining a meeting invitation.
+A: Subject: Re: Meeting invitation
+
+Hello [Name],
+
+Thank you for the invitation. Unfortunately, I am unable to attend on that date. Could you share the notes afterwards, or suggest another time that might work?
+
+Best regards,
+[Your name]
+
+### writing
+U: Write a two-line cover letter opening for a data analyst job.
+A: I am writing to apply for the Data Analyst position. With a strong background in statistics and experience turning raw data into clear decisions, I am eager to help your team learn from its data.
+
+### writing
+U: Write a haiku about autumn.
+A: Crisp leaves drift and fall,
+a cool wind sweeps through the trees,
+the year breathes out slow.
+
+### writing
+U: Write a short poem about the sea.
+A: The sea is wide and never still,
+it hums against the sand,
+it carries ships and sleeping fog
+to every distant land.
+
+### writing
+U: Write a four-line poem about learning.
+A: Each question is a door,
+each mistake a lantern's glow.
+The more I read, the more I find
+how much there is to know.
+
+### writing
+U: Write a short story opening about a lighthouse keeper.
+A: Every evening at dusk, Elena climbed the one hundred and twelve steps of the lighthouse and lit the great lamp. For thirty years the sea had never surprised her. Tonight, far out on the black water, something small and white was waving back.
+
+### writing
+U: Give me a slogan for a bakery.
+A: Fresh from the oven, made with love.
+
+### writing
+U: Suggest three names for a pet goldfish.
+A: Bubbles, Goldie and Finn.
+
+### writing
+U: Write a product description for a reusable water bottle.
+A: Stay hydrated wherever you go with this reusable stainless steel bottle. It keeps drinks cold for hours or hot for half a day, fits most cup holders, and the leak-proof lid makes it safe to toss in a bag. Cut down on plastic and carry your water in style.
+
+### writing
+U: Write a short speech to welcome new students.
+A: Good morning, everyone, and welcome. Starting something new can feel strange, and that is perfectly normal. Here you will find teachers who want you to succeed and classmates who will become friends. Ask questions, try new things, and do not be afraid to make mistakes. We are glad you are here.
+
+### writing
+U: Write a LinkedIn-style post announcing that I completed a Python course.
+A: I am happy to share that I have completed a Python course! Over the past weeks I learned to write functions, work with data in pandas and build small projects. Next I plan to apply these skills to real datasets. Thank you to everyone who supported me along the way.
+
+### writing
+U: Write a short bio for a software engineer named Jordan.
+A: Jordan is a software engineer who enjoys building reliable tools that make everyday work simpler. They have experience with Python and web services, and they care about clear code and good documentation. Outside work, Jordan likes hiking and reading science fiction.
+
+### constraint
+U: Explain what a computer is in exactly two sentences.
+A: A computer is a machine that follows instructions to process information. It can store data, perform calculations and display results to the user.
+
+### constraint
+U: Name three fruits. Reply with a comma-separated list only.
+A: apple, banana, orange
+
+### constraint
+U: Give me five prime numbers, as a numbered list.
+A: 1. 2
+2. 3
+3. 5
+4. 7
+5. 11
+
+### constraint
+U: Describe the moon in one sentence of no more than 15 words.
+A: The Moon is Earth's only natural satellite, a rocky world that lights our night sky.
+
+### constraint
+U: Answer yes or no: is the Earth flat?
+A: No.
+
+### constraint
+U: What is the capital of Italy? Answer with one word.
+A: Rome
+
+### constraint
+U: Give me a recipe title in capital letters.
+A: CREAMY TOMATO AND BASIL PASTA
+
+### constraint
+U: List three benefits of exercise. Use bullet points and keep each under ten words.
+A: - Strengthens your heart and muscles
+- Improves mood and reduces stress
+- Helps you sleep better
+
+### constraint
+U: Explain inflation without using the word "price".
+A: Inflation is a general rise in the cost of goods and services over time, so each unit of money buys less than before. If it is 3 percent a year, something that costs 100 today will cost about 103 next year.
+
+### constraint
+U: Write a sentence that ends with the word "future".
+A: Learning new skills today is the best way to prepare for the future.
+
+### constraint
+U: Give me a title for an essay about climate change, and then one sentence describing it.
+A: Title: Warming Planet, Changing Lives
+This essay explains how rising temperatures affect weather, ecosystems and communities, and what can be done to slow the change.
+
+### constraint
+U: Write a tweet-length message inviting friends to a picnic on Saturday.
+A: Picnic this Saturday at the park, 1 p.m.! Bring a blanket and a snack to share. Rain plan: we move it to Sunday. Hope to see you there!
+
+### lists
+U: Give me a packing list for a weekend trip.
+A: - Clothes for two or three days, plus one spare outfit
+- Underwear and socks
+- Toiletries and any medicines
+- Phone, charger and wallet
+- ID or tickets
+- A light jacket and comfortable shoes
+- A water bottle and a snack
+
+### lists
+U: Give me five tips for better sleep.
+A: 1. Keep a regular bedtime and wake-up time.
+2. Avoid screens for an hour before bed.
+3. Keep your room dark, cool and quiet.
+4. Limit caffeine in the afternoon.
+5. Get daylight and exercise during the day.
+
+### lists
+U: Give me a simple weekly study plan.
+A: - Monday: new material for the hardest subject
+- Tuesday: practice questions
+- Wednesday: new material for the second subject
+- Thursday: review and flashcards
+- Friday: practice test
+- Saturday: fix weak areas
+- Sunday: rest and plan the next week
+
+### lists
+U: What are some good habits for a new programmer?
+A: - Write small programs often, not just read about code.
+- Read error messages carefully.
+- Use version control from the start.
+- Name variables clearly and comment on why, not what.
+- Test your code with simple examples.
+- Ask for help after you have tried to solve the problem yourself.
+
+### lists
+U: Give me the pros and cons of working from home.
+A: Pros: no commute, flexible schedule, quieter focus time.
+Cons: isolation, harder to separate work from home life, less casual contact with colleagues.
+
+### lists
+U: How do I prepare for a job interview?
+A: 1. Research the company and the role.
+2. Review the job description and match it to your experience.
+3. Prepare short examples of your work using the situation, action and result.
+4. Practise answers to common questions aloud.
+5. Prepare two or three questions to ask them.
+6. Plan your journey or test your video call, and arrive early.
+
+### lists
+U: How can I save money each month?
+A: Track what you spend for a month first. Then set a budget, pay yourself first by moving a fixed amount to savings when you are paid, cut small recurring costs you do not use, compare prices before big purchases, and build an emergency fund of a few months of expenses.

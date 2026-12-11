@@ -175,7 +175,18 @@ lightning_logs/
 eval_results.txt
 
 # src/llm/v1 (generated or downloaded locally)
-src/llm/v1/raw_docs/
+src/llm/data/raw_docs/
+src/llm/data/web/
+src/llm/data/instructions/
 src/llm/v1/docs/
 src/llm/v1/artifacts/
 src/llm/v1/.venv/
+src/llm/v2/sft/
+src/llm/v2/artifacts/
+src/llm/v2/.venv/
+src/llm/v3/sft/
+src/llm/v3/artifacts/
+src/llm/v3/.venv/
+src/llm/v3/rag/
+src/llm/embedding_model/artifacts/
+src/llm/embedding_model/.venv/

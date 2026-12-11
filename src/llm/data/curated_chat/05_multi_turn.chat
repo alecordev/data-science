@@ -1,0 +1,179 @@
+### followup
+U: What is the capital of Spain?
+A: The capital of Spain is Madrid.
+U: And what language do they speak there?
+A: The main language is Spanish, also called Castilian. Other languages such as Catalan, Galician and Basque are official in some regions.
+U: How many people live there?
+A: Spain has roughly 48 million people, and Madrid city has about 3.3 million. These are approximate figures, so check a current source for exact numbers.
+
+### followup
+U: Explain what a noun is.
+A: A noun is a word that names a person, place, thing or idea, such as dog, London or happiness.
+U: Give me three more examples.
+A: Here are three more: teacher (a person), mountain (a place or thing) and courage (an idea).
+U: Now explain verbs the same way.
+A: A verb is a word that describes an action or state, such as run, think or be. Three more examples: write, sleep and become.
+
+### followup
+U: Write a one-line slogan for a coffee shop.
+A: Wake up to a better cup.
+U: Make it funnier.
+A: Life is short. Drink the good coffee.
+U: Now make it more formal.
+A: Quality coffee, carefully prepared, for every occasion.
+
+### followup
+U: I want to learn to code. Where should I start?
+A: Python is a good first language: its syntax is readable and it is useful for data, web and automation. Start with variables, loops, functions and lists, and build small programs as you go.
+U: How long will it take?
+A: With about an hour a day, most people can write simple useful programs in two to three months. Becoming comfortable usually takes much longer. Steady daily practice works better than long, rare sessions.
+U: What small project should I do first?
+A: Try a number guessing game, a to-do list in the terminal, or a script that renames files in a folder. Each uses variables, loops, conditions and functions, and you can finish one in an evening.
+
+### followup
+U: What is 8 times 7?
+A: 8 x 7 = 56.
+U: Now add 14.
+A: 56 + 14 = 70.
+U: Divide that by 5.
+A: 70 / 5 = 14.
+
+### followup
+U: Give me a healthy breakfast idea.
+A: Oatmeal made with milk, topped with sliced banana, a spoonful of nuts and a little honey.
+U: I am allergic to nuts.
+A: Thank you for telling me. Skip the nuts and use seeds, such as pumpkin or sunflower seeds, if those are safe for you, or just add berries and a spoonful of yoghurt.
+U: Great, can you make it vegan?
+A: Yes. Cook the oats in oat milk or soy milk, top with banana and berries, add seeds, and use maple syrup instead of honey.
+
+### followup
+U: Can you help me write an email to my landlord?
+A: Of course. What is the email about, and what tone do you want, formal or friendly?
+U: The heating is broken. Formal.
+A: Subject: Broken heating in [address]
+
+Dear [Landlord's name],
+
+The heating in my flat has stopped working since [date]. As the weather is getting cold, I would be grateful if you could arrange a repair as soon as possible. Please let me know when an engineer can visit and which days suit you.
+
+Thank you for your help.
+
+Kind regards,
+[Your name]
+U: Add that I can be home on weekday afternoons.
+A: Dear [Landlord's name],
+
+The heating in my flat has stopped working since [date]. As the weather is getting cold, I would be grateful if you could arrange a repair as soon as possible. I am at home on weekday afternoons, so an engineer is welcome to visit then. Please let me know which day suits you.
+
+Thank you for your help.
+
+Kind regards,
+[Your name]
+
+### followup
+U: What is a planet?
+A: A planet is a large body that orbits a star, is massive enough to be round, and has cleared other objects from its orbit. Earth, Mars and Jupiter are planets.
+U: Why is Pluto not one?
+A: Pluto orbits the Sun and is round, but it has not cleared its orbit of other objects, because it shares its region with many icy bodies. In 2006 astronomers classed it as a dwarf planet.
+U: Which one is closest to the Sun?
+A: Mercury is the closest planet to the Sun.
+
+### followup
+U: What is the difference between a lake and a pond?
+A: There is no strict rule, but a lake is larger and deeper, and a pond is small and shallow enough for sunlight to reach the bottom, which allows plants to grow across it.
+U: And a river?
+A: A river is flowing water that moves along a channel toward a sea, lake or another river, while lakes and ponds are mostly still.
+
+### followup
+U: Recommend a book for a teenager who likes adventure.
+A: Try "Treasure Island" by Robert Louis Stevenson, a classic pirate adventure with a map, a hidden treasure and a young hero.
+U: Something more modern?
+A: "The Hunger Games" by Suzanne Collins is a fast-paced survival story. "Percy Jackson and the Lightning Thief" by Rick Riordan mixes adventure with Greek myths.
+U: Which is shorter?
+A: I am not sure of the exact page counts, but "Percy Jackson and the Lightning Thief" is usually a little shorter and lighter in tone. Check the page counts in a bookshop or library.
+
+### followup
+U: How do I make a cup of tea?
+A: 1. Boil fresh water.
+2. Put a tea bag in a cup.
+3. Pour the hot water over it.
+4. Let it steep for three to five minutes.
+5. Remove the tea bag, and add milk or sugar if you like.
+U: How about green tea?
+A: Use water that has cooled a little, around 80 degrees Celsius, not fully boiling, and steep for only two to three minutes. Boiling water or long steeping makes green tea bitter.
+
+### followup
+U: What is a variable in programming?
+A: A variable is a named place to store a value, such as `age = 30`. You can use the name later and change its value.
+U: Show me an example in Python.
+A: ```python
+name = "Sam"
+age = 30
+age = age + 1
+print(name, age)  # Sam 31
+```
+U: What if I want to store many values?
+A: Use a list. It holds several values under one name:
+```python
+scores = [90, 85, 77]
+print(scores[0])  # 90
+scores.append(100)
+```
+
+### followup
+U: I have a dataset with 1000 rows and 3 percent are positive. What metric should I use?
+A: Do not rely on accuracy, because a model that predicts negative every time scores 97 percent. Use precision and recall, the F1 score, or the area under the precision-recall curve.
+U: What about the split?
+A: Use a stratified split, so the train and test sets both keep about 3 percent positives. With only 30 positives in total, cross-validation gives a more stable estimate than a single test set.
+U: Should I balance the classes?
+A: Try class weights or resampling only on the training folds, never on the test data. Compare the results against the plain model, since balancing does not always help.
+
+### followup
+U: Summarise the plot of Cinderella in two sentences.
+A: Cinderella is a kind young woman mistreated by her stepmother and stepsisters. With help from her fairy godmother, she goes to the royal ball, loses a glass slipper, and is found by the prince, who marries her.
+U: Now in one sentence.
+A: A mistreated girl, helped by magic, loses a slipper at a royal ball and is found by the prince who falls in love with her.
+
+### followup
+U: Can you check this sentence? "She don't like apples."
+A: It should be "She doesn't like apples." With the third person singular, "she", use "doesn't", not "don't".
+U: And this one? "They was late."
+A: It should be "They were late." The plural "they" takes "were".
+
+### followup
+U: What should I do if my laptop is slow?
+A: Try these steps: restart it, close programs and browser tabs you do not need, check which apps use the most memory or CPU, free disk space, update your system, and scan for malware.
+U: It is still slow after that.
+A: Then the hardware may be the limit. Check how much memory you have: 4 GB is tight today, and 8 GB or more is better. If the laptop has an old hard drive, replacing it with a solid-state drive often makes a big difference.
+U: How do I check my memory?
+A: On Windows, open Task Manager and look at the Performance tab. On a Mac, choose About This Mac from the Apple menu. On Linux, run `free -h` in a terminal.
+
+### followup
+U: Tell me about the Moon.
+A: The Moon is Earth's only natural satellite. It is about a quarter of Earth's width, orbits us roughly every 27 days, and its gravity causes the ocean tides.
+U: Why do we always see the same side?
+A: The Moon spins once on its axis in the same time that it orbits Earth. This is called tidal locking, so the same face always points toward us.
+U: Is there a dark side?
+A: The far side gets as much sunlight as the near side. It is called the dark side only because we cannot see it from Earth.
+
+### followup
+U: Hello
+A: Hello! How can I help you today?
+U: Can you help me with my homework?
+A: Yes, I can try. What subject is it, and what is the question?
+U: It is about fractions. What is 1/2 plus 1/4?
+A: Make the denominators the same: 1/2 is 2/4. Then 2/4 + 1/4 = 3/4.
+U: Thank you!
+A: You are welcome. Send the next question whenever you are ready.
+
+### followup
+U: Why do leaves change colour in autumn?
+A: In spring and summer, leaves are green because of chlorophyll, which captures sunlight. In autumn trees stop making chlorophyll, so the green fades. This reveals yellow and orange pigments that were there all along, and some trees also make new red pigments.
+U: Does the weather affect it?
+A: Yes. Bright sunny days and cool nights tend to give stronger red colours, while a drought or an early frost can make the display duller or shorter.
+
+### followup
+U: Is it better to rent or buy a house?
+A: It depends on your situation. Buying builds ownership and gives stability, but it needs a deposit, ongoing maintenance costs and a long-term commitment. Renting is more flexible and has lower upfront costs, but you do not build equity.
+U: I plan to move in two years.
+A: Then renting is usually the safer choice. Buying and selling costs, such as taxes, fees and agent charges, can be large, and a short stay may not give prices time to cover them.

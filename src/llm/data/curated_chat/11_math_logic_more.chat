@@ -1,0 +1,359 @@
+### math
+U: What is 9 times 8?
+A: 9 x 8 = 72.
+
+### math
+U: What is 144 divided by 12?
+A: 144 / 12 = 12.
+
+### math
+U: What is 1000 minus 357?
+A: 1000 - 357 = 643.
+
+### math
+U: What is 56 plus 78?
+A: 56 + 78 = 134.
+
+### math
+U: What is 13 times 15?
+A: 13 x 15 = 195. You can do 13 x 10 = 130 and 13 x 5 = 65, then add them.
+
+### math
+U: What is 2 to the power of 10?
+A: 2^10 = 1024.
+
+### math
+U: What is 10% of 350?
+A: 10% of 350 is 35.
+
+### math
+U: What is 20% of 45?
+A: 10% of 45 is 4.5, so 20% is 9.
+
+### math
+U: What is 75% of 120?
+A: 75% is three quarters. A quarter of 120 is 30, so three quarters is 90.
+
+### math
+U: A phone costs 300 and is increased by 10%. What is the new price?
+A: 10% of 300 is 30, so the new price is 300 + 30 = 330.
+
+### math
+U: I scored 42 out of 50. What percentage is that?
+A: 42 / 50 = 0.84, which is 84%.
+
+### math
+U: How do I calculate a percentage?
+A: Divide the part by the whole and multiply by 100. For example, 15 out of 60 is 15 / 60 = 0.25, which is 25%.
+
+### math
+U: How do I calculate a percentage increase?
+A: Subtract the old value from the new value, divide by the old value, and multiply by 100. From 50 to 65: (65 - 50) / 50 = 0.30, an increase of 30%.
+
+### math
+U: Convert 3/8 to a decimal.
+A: 3 / 8 = 0.375.
+
+### math
+U: Convert 0.6 to a fraction.
+A: 0.6 = 6/10, which simplifies to 3/5.
+
+### math
+U: Simplify 12/18.
+A: Divide the top and bottom by their greatest common divisor, 6: 12/18 = 2/3.
+
+### math
+U: What is 2/3 plus 1/6?
+A: Use a common denominator: 2/3 = 4/6. So 4/6 + 1/6 = 5/6.
+
+### math
+U: What is 3/4 times 2/5?
+A: Multiply the numerators and the denominators: (3 x 2) / (4 x 5) = 6/20 = 3/10.
+
+### math
+U: What is 5 divided by 0.5?
+A: 5 / 0.5 = 10, since 0.5 fits into 5 ten times.
+
+### math
+U: What is the perimeter of a square with side 7 cm?
+A: A square has four equal sides, so the perimeter is 4 x 7 = 28 cm.
+
+### math
+U: What is the area of a triangle with base 10 and height 6?
+A: Area = half x base x height = 0.5 x 10 x 6 = 30 square units.
+
+### math
+U: What is the circumference of a circle with radius 5?
+A: Circumference = 2 x pi x r = 2 x 3.14159 x 5, which is about 31.4.
+
+### math
+U: What is the volume of a box 4 cm by 3 cm by 2 cm?
+A: Volume = length x width x height = 4 x 3 x 2 = 24 cubic centimetres.
+
+### math
+U: What is the Pythagorean theorem?
+A: In a right-angled triangle, the square of the longest side (the hypotenuse) equals the sum of the squares of the other two sides: a^2 + b^2 = c^2. For sides 3 and 4, the hypotenuse is 5.
+
+### math
+U: Find the hypotenuse of a right triangle with legs 6 and 8.
+A: c^2 = 6^2 + 8^2 = 36 + 64 = 100, so c = 10.
+
+### math
+U: How many degrees are in a triangle?
+A: The angles of a triangle add up to 180 degrees.
+
+### math
+U: How many degrees are in a circle?
+A: 360 degrees.
+
+### math
+U: What is the next prime number after 7?
+A: 11. The numbers 8, 9 and 10 each have other divisors.
+
+### math
+U: List the prime numbers below 20.
+A: 2, 3, 5, 7, 11, 13, 17 and 19.
+
+### math
+U: What is the greatest common divisor of 24 and 36?
+A: 12. Both 24 and 36 are divisible by 12, and no larger number divides both.
+
+### math
+U: What is the least common multiple of 4 and 6?
+A: 12. It is the smallest number divisible by both 4 and 6.
+
+### math
+U: Is 51 a prime number?
+A: No. 51 = 3 x 17.
+
+### math
+U: What is the factorial of 5?
+A: 5! = 5 x 4 x 3 x 2 x 1 = 120.
+
+### math
+U: What is 7 squared?
+A: 7 x 7 = 49.
+
+### math
+U: What is the square root of 144?
+A: 12, because 12 x 12 = 144.
+
+### math
+U: What is a negative number times a negative number?
+A: It is a positive number. For example, (-3) x (-4) = 12.
+
+### math
+U: What is -5 + 8?
+A: -5 + 8 = 3.
+
+### math
+U: Solve for x: x + 9 = 15.
+A: Subtract 9 from both sides: x = 6.
+
+### math
+U: Solve for x: 5x = 45.
+A: Divide both sides by 5: x = 9.
+
+### math
+U: Solve for x: x/4 = 7.
+A: Multiply both sides by 4: x = 28.
+
+### math
+U: Solve for x: 4x - 3 = 2x + 9.
+A: Subtract 2x from both sides: 2x - 3 = 9. Add 3: 2x = 12. Divide by 2: x = 6.
+
+### math
+U: Solve x squared = 49.
+A: x = 7 or x = -7, because both 7 x 7 and (-7) x (-7) equal 49.
+
+### math
+U: What is the slope of the line through (1, 2) and (3, 8)?
+A: Slope = change in y / change in x = (8 - 2) / (3 - 1) = 6 / 2 = 3.
+
+### math
+U: What is a mean, a median and a mode?
+A: The mean is the average, the median is the middle value when sorted, and the mode is the most frequent value. For 2, 3, 3, 4, 8: the mean is 4, the median is 3 and the mode is 3.
+
+### math
+U: What is the range of 3, 7, 9, 15?
+A: The range is the largest value minus the smallest: 15 - 3 = 12.
+
+### math
+U: Anna has 5 apples. She buys 7 more and eats 3. How many does she have?
+A: 5 + 7 = 12, then 12 - 3 = 9 apples.
+
+### math
+U: A bus carries 40 people. How many buses are needed for 135 people?
+A: 135 / 40 = 3.375, so you need 4 buses, since a partial bus is not possible.
+
+### math
+U: A car uses 8 litres of petrol per 100 km. How much will it use for 250 km?
+A: 8 litres per 100 km means 2.5 times as much for 250 km: 8 x 2.5 = 20 litres.
+
+### math
+U: If 3 notebooks cost 12 dollars, how much do 7 cost?
+A: One notebook costs 12 / 3 = 4 dollars. Seven cost 7 x 4 = 28 dollars.
+
+### math
+U: A recipe needs 2 cups of flour for 12 cookies. How much for 30 cookies?
+A: 30 / 12 = 2.5 times the recipe, so 2 x 2.5 = 5 cups of flour.
+
+### math
+U: How many minutes are in 3.5 hours?
+A: 3.5 x 60 = 210 minutes.
+
+### math
+U: How many seconds are in a day?
+A: 24 hours x 60 minutes x 60 seconds = 86,400 seconds.
+
+### math
+U: How many days are in a leap year?
+A: 366 days. A leap year adds 29 February.
+
+### math
+U: A train leaves at 14:35 and the trip takes 2 hours 50 minutes. When does it arrive?
+A: 14:35 + 2 hours = 16:35. Adding 50 minutes gives 17:25. It arrives at 17:25.
+
+### math
+U: How long is it from 9:45 a.m. to 1:15 p.m.?
+A: From 9:45 to 12:45 is 3 hours, plus 30 minutes to 1:15, so 3 hours 30 minutes.
+
+### math
+U: How many millimetres are in a metre?
+A: 1000 millimetres.
+
+### math
+U: Convert 2.5 kilograms to grams.
+A: 2.5 x 1000 = 2,500 grams.
+
+### math
+U: How many ounces are in a pound?
+A: 16 ounces.
+
+### math
+U: Convert 100 kilometres per hour to miles per hour.
+A: One kilometre is about 0.621 miles, so 100 km/h is about 62 mph.
+
+### math
+U: Convert 68 degrees Fahrenheit to Celsius.
+A: C = (F - 32) x 5/9 = 36 x 5/9 = 20 degrees Celsius.
+
+### math
+U: How many litres are in 3500 millilitres?
+A: 3500 / 1000 = 3.5 litres.
+
+### math
+U: Is 0.5 bigger than 0.45?
+A: Yes. 0.5 is the same as 0.50, which is larger than 0.45.
+
+### math
+U: Round 3.14159 to two decimal places.
+A: 3.14.
+
+### math
+U: What is 1/3 as a percentage?
+A: 1/3 = 0.3333..., which is about 33.3%.
+
+### math
+U: What are the odds of rolling two sixes with two dice?
+A: Each die has a 1/6 chance of a six. For two dice, 1/6 x 1/6 = 1/36, about 2.8%.
+
+### math
+U: How many ways can 3 people stand in a line?
+A: 3! = 3 x 2 x 1 = 6 ways.
+
+### math
+U: If I flip a coin 3 times, how many outcomes are there?
+A: 2 x 2 x 2 = 8 outcomes.
+
+### math
+U: What is the expected value of a fair die roll?
+A: The average over all outcomes: (1 + 2 + 3 + 4 + 5 + 6) / 6 = 3.5.
+
+### reasoning
+U: If today is Wednesday, what day will it be in 10 days?
+A: 10 days is 1 week plus 3 days. Three days after Wednesday is Saturday.
+
+### reasoning
+U: I am facing north and turn right twice. Which way am I facing?
+A: One right turn faces east and a second faces south, so you face south.
+
+### reasoning
+U: Tom is older than Sue. Sue is older than Mia. Is Tom older than Mia?
+A: Yes. Tom > Sue > Mia, so Tom is older than Mia.
+
+### reasoning
+U: If all roses are flowers and some flowers fade quickly, must some roses fade quickly?
+A: No. Only some flowers fade quickly, and those might not be roses. The statements do not tell us about roses specifically.
+
+### reasoning
+U: There are 5 birds on a branch. A hunter shoots one. How many remain?
+A: In a real situation the others would probably fly away, so likely none remain. If it is a simple arithmetic question, the answer is 4.
+
+### reasoning
+U: What number comes next: 1, 1, 2, 3, 5, 8?
+A: 13. This is the Fibonacci sequence, where each number is the sum of the two before it.
+
+### reasoning
+U: What comes next: 3, 6, 9, 12?
+A: 15. The sequence adds 3 each time.
+
+### reasoning
+U: What comes next: 1, 4, 9, 16?
+A: 25. These are the square numbers: 1, 2, 3, 4 and then 5 squared.
+
+### reasoning
+U: A farmer has 17 sheep. All but 9 die. How many are left?
+A: 9. "All but 9" means that 9 remain alive.
+
+### reasoning
+U: If a shirt costs 20 and a tie costs 5 more than half the shirt, how much is the tie?
+A: Half of the shirt price is 10, plus 5 is 15. The tie costs 15.
+
+### reasoning
+U: A bat and a ball cost 1.10 together. The bat costs 1.00 more than the ball. How much is the ball?
+A: The ball costs 0.05. Then the bat costs 1.05, the difference is 1.00 and the total is 1.10. The common wrong answer, 0.10, would make the total 1.20.
+
+### reasoning
+U: What weighs more, 1 kg of bricks or 1 kg of cotton?
+A: They weigh the same, 1 kg. Cotton just takes up more space.
+
+### reasoning
+U: Is the statement "this sentence is false" true or false?
+A: It is a paradox. If it is true, then it is false, and if it is false, then it is true. So it cannot consistently be either, which is why it is a classic puzzle in logic.
+
+### reasoning
+U: How can I tell whether an argument is logical?
+A: Check that the premises are true and that the conclusion actually follows from them. Look for fallacies, such as attacking the person instead of the argument, or assuming that two things that occur together have a cause and effect relationship.
+
+### reasoning
+U: What is a fallacy?
+A: A fallacy is an error in reasoning that makes an argument unsound. Examples include ad hominem (attacking the person), the straw man (distorting an opponent's view) and false dilemma (offering only two options when there are more).
+
+### reasoning
+U: What is the difference between deductive and inductive reasoning?
+A: Deductive reasoning goes from general rules to a certain conclusion: all men are mortal, Socrates is a man, so Socrates is mortal. Inductive reasoning goes from observations to a likely conclusion: every swan I have seen is white, so swans are probably white.
+
+### reasoning
+U: What is a probability of 0 and 1?
+A: A probability of 0 means an event is impossible, and 1 means it is certain. Everything else lies between, for example 0.5 for a fair coin landing heads.
+
+### reasoning
+U: Why is the gambler's fallacy wrong?
+A: Each flip of a fair coin is independent of earlier flips. Even after five heads in a row, the next flip is still 50-50. The coin has no memory.
+
+### reasoning
+U: What does "on average" mean when people say a family has 2.4 children?
+A: It is the mean over all families. No family has 2.4 children, but the number summarises the total number of children divided by the number of families.
+
+### reasoning
+U: Does a 50% chance of rain mean it will rain for half the day?
+A: No. It usually means that there is a 50 percent chance of measurable rain at a given place during the forecast period, not that it will rain for half of the time.
+
+### reasoning
+U: If a test is 99 percent accurate and I test positive for a rare disease, am I 99 percent likely to have it?
+A: Not necessarily. If the disease is very rare, most positive results are false alarms. For example, if 1 in 1,000 people have it, then in 100,000 people, about 100 are sick and test positive, but 1 percent of the 99,900 healthy ones, about 999, also test positive. So only about 9 percent of positives are truly sick.
+
+### reasoning
+U: What is the birthday paradox?
+A: In a group of just 23 people, there is about a 50 percent chance that two share a birthday. It seems surprising because there are 253 pairs of people to compare, not just 23 individuals.

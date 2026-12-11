@@ -335,6 +335,13 @@ Token embedding, positional information (learned or rotary), a stack of blocks e
 
 A vector store (such as Postgres with pgvector) holds embeddings of document chunks for similarity search. It supports retrieval-augmented generation (RAG): the relevant chunks are retrieved at question time and put in the prompt. It does not change the model weights and is not part of next-token training. RAG is the usual way to make a model answer from private documents, because it keeps knowledge updatable and cites sources, whereas training on documents mainly teaches style and may produce false statements. A brute-force scan over a small number of vectors is fast enough without an index; approximate indexes such as HNSW matter at larger scale.
 
+**Why RAG helps a small model disproportionately (general knowledge, not measured):**
+- A model stores facts in its weights, and capacity limits how many it holds reliably. A small model (tens of millions of parameters) knows little and states wrong facts fluently. RAG moves the knowledge out of the weights and into the prompt, so the model only has to read it.
+- Reading a passage and copying or rephrasing the answer needs far less capacity than recalling the fact from memory, and a small model can learn it from supervised examples of the form (passage, question, answer taken from the passage). Extractive-style tasks are where small models are most reliable.
+- Knowledge becomes updatable and checkable: replace documents without retraining, and show the source passage so users can verify.
+- Limits: the gain is for facts, not for reasoning or fluency. The answer can be no better than retrieval (wrong or missing passages give wrong or missing answers). Small models may ignore the context or mix it with memorised errors, so training should include examples where the answer is absent from the passage and the right reply is "the text does not say". A small context window (for example 512 tokens) allows only a few short chunks (roughly 100 to 150 tokens each) plus the question and answer. Embedding quality and chunking often matter more than the generator.
+- Evaluate by comparing answers with and without retrieval on questions whose answers are known, and measure retrieval separately (recall@k of the correct passage) from generation (is the answer supported by the passage).
+
 ### Document preparation for training
 
 Convert raw files (PDF, HTML, Word) to plain text or markdown, normalise whitespace and encoding, remove duplicates and boilerplate, and split into training and validation sets by document. Data quality affects a small model more than model tweaks do.
@@ -354,3 +361,90 @@ These points come from general knowledge, not from measurements.
 - On Windows, the default PyPI `torch` wheel is CPU-only (`torch.__version__` ends in `+cpu`, `torch.version.cuda` is `None`). On Linux the PyPI wheel is a CUDA build. CUDA wheels for Windows live on the PyTorch index (`download.pytorch.org/whl/cuXXX`).
 - uv selects an index per platform with `[tool.uv.sources]` plus a marker (`sys_platform == 'win32'`) and an `explicit = true` `[[tool.uv.index]]`; other platforms keep PyPI. The lockfile must be regenerated, otherwise `uv sync` keeps the old build.
 - The wheel bundles its CUDA runtime, so only the NVIDIA driver is needed, not the CUDA Toolkit. Pick an index whose CUDA major version the driver supports (a driver reporting 13.1 can run cu130 wheels). The newest torch release may not exist on every CUDA index, so the resolver can pick an older torch there.
+
+### Why a small from-scratch language model gives poor answers, and what helps
+
+- **Tokens per parameter:** compute-optimal training (Chinchilla) is roughly 20 training tokens per parameter. A ~12M-parameter model wants ~250M tokens; with only ~10M unique tokens it sees the data many times over (many epochs), which memorises rather than generalises. A train loss far below validation loss confirms this; a validation loss that rises while train loss falls is overfitting.
+- **Data matters more than tweaks:** at this scale, the biggest levers in order are (1) more unique, clean text (hundreds of millions to billions of tokens), (2) text whose register matches the use case (old public-domain books give archaic prose, which suits neither modern completion nor chat), (3) model size matched to the data, (4) longer training and tuning.
+- **Narrow beats broad for small models:** models of 2–30M parameters can write coherent text when the domain is narrow and simple (the TinyStories result). Broad "general knowledge" needs billions of parameters and tokens.
+- **Facts are not stored reliably in small models:** they learn style and local grammar first. Factual answers need retrieval (RAG) rather than weights.
+- **Chat quality is capped by the base model.** Supervised fine-tuning teaches format, not knowledge. A few hundred templated examples teach almost nothing; useful chat tuning uses tens of thousands of varied, real multi-turn examples (public instruction sets such as Dolly, OpenAssistant, SmolTalk) or strong-model-generated dialogues.
+- **Other levers:** a larger vocabulary (16k–32k) once data is large; a longer context (512+); a 2080 Ti-class GPU trains fp16 (no bf16) at very roughly tens of thousands of tokens/s for a model this size, so ~1B tokens is hours, not days (rough estimate, not measured).
+
+### Scaling a small language-model pipeline: data streaming, splits, accumulation and instruction data
+
+- **Streaming a corpus:** large public corpora (FineWeb-Edu, English Wikipedia) can be read as streams, shuffled with a fixed seed and cut at a text budget, so only the needed amount is downloaded and the same sample is reproducible. Roughly 4 characters per token for English: 900 MB of text is about 225M tokens. Streaming shuffles with a bounded buffer, so it is only approximately random; shuffling matters because dumps are often ordered (by date or by title).
+- **Preprocessing at scale:** tokenize in batches and append to a flat binary file of integers (uint16 works for vocabularies up to 65,535), then read it with a memory map and sample random windows. Nothing needs to fit in RAM. Train the tokenizer on a capped sample per source so one large source does not dominate the vocabulary, and only on training documents.
+- **Document-level validation split by hash:** assigning a document to validation when a hash of its id falls under a threshold keeps the split stable when sources are added or removed (a seeded shuffle would reassign everything). Validation should mix all sources; when it does, evaluate windows spread evenly over the whole file, not the first windows.
+- **Gradient accumulation:** summing the gradients of several micro-batches before one optimiser step gives a large effective batch on a small GPU. Divide each loss by the number of micro-batches. With a fp16 gradient scaler, scale each micro-batch loss, then unscale once before clipping.
+- **Epochs and model size:** with a fixed token budget, multiple passes (about 2 to 4) over unique data still help, while many more tend to memorise. A larger vocabulary (16k instead of 4k) shortens sequences but adds embedding parameters, which are a large share of a ~40M-parameter model (16384 x 512 is 8.4M).
+- **Instruction data:** useful chat fine-tuning sets are tens of thousands of varied examples. Dropping examples longer than the context window is better than truncating them, since truncation teaches the model to stop mid-answer. Datasets differ in length: some general-chat sets have answers so long that under 1% fit in 512 tokens, while rewrite, constraint and summarisation sets mostly fit.
+
+### Designing a small, high-quality hand-written chat set (SFT)
+
+These points come from general knowledge, not from measurements.
+
+- **Role of a curated set:** a few hundred carefully written conversations added to a large public instruction mix mainly teach behaviour: identity, tone, honesty about limits, refusing harmful requests and asking for missing input. They add little knowledge. Upsampling them (for example 3x) increases their influence without new writing, but many repeats risk memorising the exact wording.
+- **Coverage over volume:** useful categories are identity and capabilities, small talk, factual Q&A, explanation, summarising and extracting from supplied text, rewriting and tone changes, explicit format constraints (length, lists, one-word answers), arithmetic with shown steps, short code and data-science explanations, multi-turn follow-ups that rely on earlier turns, safety refusals with a helpful alternative, and uncertainty ("I do not know" or "please paste the text").
+- **Style that suits a small model:** short, plain, correct answers (a few sentences) that fit the context window. Long or hedged answers give a small model more room to drift. Facts should be ones the writer is certain of, because a model learns invented or wrong facts just as readily as true ones.
+- **Teach calibrated behaviour on purpose:** include examples where the right reply is to decline to guess (live data such as weather, prices or the date; unknown names; things the model cannot do such as browsing or running code). Without them, models tend to invent plausible answers.
+- **Validation hygiene:** hold out some conversations before duplicating any, otherwise repeated copies leak into the validation set. Keep identity statements consistent across the set, since contradictory self-descriptions are learned as-is.
+- **Format checks worth automating:** turns alternate user and assistant, start with a user turn and end with an assistant turn, no empty turns, no duplicate prompts, and token length within the context window (skip, do not truncate, longer examples).
+
+### Writing long synthetic training text: structure and caveats
+
+- **Chapter-then-consolidate:** long synthetic text is more consistent when written as self-contained chapters from a fixed outline (each with its own introduction, examples and exercises) and then concatenated. The consolidated copy should not be added to the same training set as the chapters: identical text counted twice is duplicated data, and exact-hash deduplication will not remove it because the files differ as a whole.
+- **Share of the mix matters:** a ~43,000-word book is about 60,000 tokens, which is a tiny fraction (well under 1%) of a 200M-token corpus. It nudges style and vocabulary at best; to change behaviour it would need upweighting (repeating it) or a much larger body of similar text, with the risk of memorising it.
+- **Scale of a multi-book set:** five books of about 24,000 to 44,000 words each total roughly 180,000 words (on the order of 250,000 tokens), still around 0.1% of a 225M-token corpus. Narrative and dialogue books run shorter per chapter than technical ones, since stories need no exercises or reference tables.
+- **Self-consistency errors in generated puzzles:** long generated text tends to contain puzzles with no unique solution, worked examples whose numbers do not add up, and leftover self-corrections. Each worked example should be re-verified (recompute the arithmetic, check uniqueness of puzzle answers) before the text is used for training.
+- **Dialogue and worked examples teach the answer format:** text that contains question/answer pairs, weak-versus-strong rewrites and phrased responses gives a language model examples of the register wanted in answers, which plain expository prose does not.
+- **Factual reliability:** summaries of research written from memory, without checking sources, can contain wrong details (years, figures, attributions). A model trained on them can repeat those errors fluently, so such text suits style and structure better than facts.
+
+### Building a small retrieval index (SQLite vectors): design choices and measurements
+
+These points come from a small experiment (about 2,500 passages from 142 articles; 53 questions written in different words from the article titles, one expected article each), so treat the numbers as a sanity check rather than a benchmark.
+
+- **Chunking:** cut at paragraph and sentence boundaries into passages of about 70 to 110 words, keep the title and section, and merge tiny leftovers. Embedding "title. passage" keeps short passages on topic. Prepare chunks in a separate step from embedding, so they can be inspected and the embedder swapped without re-chunking.
+- **Storage:** for a few thousand vectors, a plain table with the vector as a float32 BLOB and a brute-force cosine product (one matrix multiplication over L2-normalised vectors) is instant; no vector index is needed. Record the embedder, its settings and a hash of the chunk file in a metadata table so an index can be traced and rebuilt identically.
+- **Feature hashing pitfall:** hashing every word and word pair into 2,048 buckets caused so many collisions (tens of thousands of distinct terms, so dozens per bucket) that a rare word such as "sahara" looked as if it appeared in about 230 passages, which ruined the IDF weights. Recall@1 was 0.83. Building an exact vocabulary with exact IDF, then compressing to 1,024 dimensions with a fixed random +1/-1 projection, raised recall@1 to 0.92 with no model. The built-in `hash()` is salted per process, and numpy random streams are not guaranteed across versions, so use a stable hash such as blake2b or crc32 if the index must be reproducible.
+- **Lexical versus neural embeddings:** TF-IDF matches shared words, so it is strong on keyword-like questions and weak on paraphrases. A small sentence-embedding model (all-MiniLM-L6-v2, 384 dimensions) reached recall@1 of 0.98 on the same questions and recall@3 of 1.00. Its vectors can differ in the last decimals between machines, so only the lexical index is bit-for-bit reproducible.
+- **Relevance threshold:** nearest-neighbour search always returns something, so a minimum cosine score is needed to leave small talk and general questions alone. On the same corpus, related questions scored above about 0.25 with TF-IDF (but about a quarter of real questions scored below it) and above about 0.45 with MiniLM, while small talk scored below about 0.4. The two score ranges overlap for borderline questions, so any threshold trades missed lookups against irrelevant context. Calibrate on questions from your own domain.
+- **Evaluate retrieval separately from generation:** recall@k and mean reciprocal rank of the expected source tell you whether the right passage was found; whether the answer follows the passage is a separate measurement.
+- **Training a model to use passages:** give it examples in exactly the prompt format used at inference, in three variants: the answer is in the passage, the answer is in one of two passages (a distractor sits beside it), and the answer is absent (reply that the text does not say). Unanswerable examples can be made cheaply by pairing a question with another record's passage.
+
+### all-MiniLM-L6-v2: a small sentence-embedding model
+
+These points come from general knowledge, not from measurements here.
+
+- **What it is:** a sentence-embedding model from the sentence-transformers library. It starts from MiniLM, a small transformer that Microsoft produced by distilling a larger model (the student learns to mimic the teacher's self-attention patterns), and is then trained so that texts with similar meaning get similar vectors.
+- **Size and output:** 6 transformer layers, hidden width 384, about 22 million parameters, roughly 90 MB. It maps a text to one 384-dimensional vector (token vectors averaged, then L2-normalised), so cosine similarity is just a dot product. It reads at most about 256 word pieces and ignores the rest, so long documents must be chunked first.
+- **Training:** contrastive learning on roughly a billion text pairs (for example questions with answers, titles with bodies, duplicate questions). Matching pairs are pulled together and other texts in the batch are pushed apart.
+- **Trade-offs:** fast on a CPU and good for English semantic search, but weaker than larger embedding models on difficult or domain-specific retrieval, and it is a different thing from a generative language model: it produces vectors, not text. Its licence is permissive (Apache 2.0).
+
+### Training a sentence-embedding model from scratch: pair sources and expectations
+
+These points come from general knowledge, not from measurements here (no embedding model has been trained yet).
+
+- **Contrastive objective:** the model maps a pair (anchor, positive) to nearby unit vectors, and every other positive in the batch counts as a negative (InfoNCE, a cross-entropy over the batch's similarity matrix, usually symmetric, with a temperature around 0.05). A bigger batch means more negatives and a harder task; in-batch top-1 accuracy is a cheap validation signal.
+- **Pairs without labels:** inverse cloze (one sentence versus the rest of its passage) works on any text, a title or heading versus its passage works on structured documents, and question versus answer pairs are scarce but closest to real use. Sample them afresh each step so a sentence is paired differently every epoch.
+- **Fair retrieval testing:** keep the documents that a retrieval test expects as answers out of training, otherwise the model may just memorise them. Hold out validation documents by a hash of the document id.
+- **Expectation at small scale:** a few-million-parameter encoder trained from scratch on tens of millions of tokens will usually trail a model trained on about a billion text pairs, and can trail a TF-IDF baseline on keyword-heavy questions. Masked-word pretraining before the contrastive stage, more data, hard negatives from the same document, and larger batches are the usual improvements.
+- **Pooling and lengths:** mean pooling of token vectors with padding masked out, then L2 normalisation, so cosine similarity is a dot product. Texts longer than the context are cut, so long documents are chunked first.
+
+### Choosing more training text for a small language model
+
+- **Real text beats more synthetic text for the base model.** Tokens per source matter more than variety of generated topics: hundreds of millions of tokens of clean human text (educational web pages, encyclopaedia articles, public-domain books) move loss far more than a few hundred thousand tokens of generated prose.
+- **Encyclopaedia text is high value but factual-register only.** It teaches facts, definitions and neutral prose, but not conversation, so a model trained mostly on it answers questions poorly in dialogue form.
+- **Chat quality comes from the instruction stage, not the base text.** The fine-tune data (question/answer turns, multi-turn dialogue, refusals, clarifying questions, short direct answers) sets the answer style. Hundreds to a few thousand clean, consistent examples can shift style noticeably, while noisy or overly long examples hurt a small context window.
+- **Useful additional sources:** simplified-language encyclopaedias, textbooks and wikibooks, Q&A sites (check licences, such as attribution and share-alike terms), government and public-domain publications, and children's-story style corpora, which are known to let very small models produce coherent text.
+- **Licences and provenance:** share-alike and attribution licences apply to training copies and to redistributed datasets; keep a record of each source and its licence.
+- **Measure before adding:** compare validation loss and sampled answers with and without a source; a source that raises loss on the held-out mix may be off-register.
+
+### Repeating versus varying hand-written chat examples
+
+These points come from general knowledge, not from measurements.
+
+- A small model fine-tuned on one wording per behaviour tends to learn the wording, not the behaviour. Several different phrasings of the same intent (and different answers of the same kind) generalise better than the same example repeated, so when the hand-written set is small, replace repetition with variation.
+- Add examples where evidence shows a gap: read a few dozen replies from the trained model, group the failures by behaviour (refusals, uncertainty, format following, follow-up questions, answering from a passage), and write more of those. More of what already works adds little.
+- Multi-turn data is usually the thinnest part, and context-dependent follow-ups (pronouns, "make it shorter", corrections) are what small models fail at first.
+- Keep a separate set of test prompts that is never trained on, so that an improvement in replies is real and not memorised wording.
