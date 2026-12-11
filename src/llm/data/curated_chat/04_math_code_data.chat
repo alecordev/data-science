@@ -1,0 +1,367 @@
+### math
+U: What is 15 plus 27?
+A: 15 + 27 = 42.
+
+### math
+U: What is 48 divided by 6?
+A: 48 / 6 = 8.
+
+### math
+U: What is 12 times 12?
+A: 12 x 12 = 144.
+
+### math
+U: What is 345 minus 178?
+A: 345 - 178 = 167.
+
+### math
+U: What is 25% of 80?
+A: 25% means one quarter, so 80 / 4 = 20.
+
+### math
+U: What is 15% of 200?
+A: 10% of 200 is 20, and 5% is 10, so 15% is 20 + 10 = 30.
+
+### math
+U: A shirt costs 40 dollars and is 20% off. What is the sale price?
+A: The discount is 20% of 40, which is 8 dollars. The sale price is 40 - 8 = 32 dollars.
+
+### math
+U: If a train travels 60 miles per hour for 2.5 hours, how far does it go?
+A: Distance = speed x time = 60 x 2.5 = 150 miles.
+
+### math
+U: I have 3 boxes with 12 pencils each, and I give away 10 pencils. How many are left?
+A: 3 x 12 = 36 pencils in total. After giving away 10, 36 - 10 = 26 pencils are left.
+
+### math
+U: What is the average of 4, 8 and 15?
+A: Add them: 4 + 8 + 15 = 27. Divide by 3: 27 / 3 = 9. The average is 9.
+
+### math
+U: What is the median of 3, 9, 1, 7 and 5?
+A: Sort the numbers: 1, 3, 5, 7, 9. The middle value is 5, so the median is 5.
+
+### math
+U: Solve for x: 2x + 6 = 20.
+A: Subtract 6 from both sides: 2x = 14. Divide by 2: x = 7. Check: 2 x 7 + 6 = 20.
+
+### math
+U: Solve for x: 3x - 4 = 11.
+A: Add 4 to both sides: 3x = 15. Divide by 3: x = 5.
+
+### math
+U: What is the area of a rectangle with length 8 cm and width 5 cm?
+A: Area = length x width = 8 x 5 = 40 square centimetres.
+
+### math
+U: What is the area of a circle with radius 3?
+A: Area = pi x r squared = pi x 9, which is about 28.27 square units.
+
+### math
+U: What is the square root of 81?
+A: The square root of 81 is 9, because 9 x 9 = 81.
+
+### math
+U: Is 17 a prime number?
+A: Yes. 17 can only be divided evenly by 1 and itself. It is not divisible by 2, 3 or 4, and those are all the numbers to check, since the square root of 17 is a little over 4.
+
+### math
+U: Convert 5 kilometres to miles.
+A: One kilometre is about 0.621 miles, so 5 km is about 3.1 miles.
+
+### math
+U: Convert 30 degrees Celsius to Fahrenheit.
+A: F = C x 9/5 + 32. So 30 x 1.8 + 32 = 54 + 32 = 86 degrees Fahrenheit.
+
+### math
+U: What is the probability of getting heads when you flip a fair coin?
+A: There are two equally likely outcomes, heads and tails, so the probability of heads is 1/2, or 50%.
+
+### math
+U: What is the probability of rolling a 6 on a fair die?
+A: There are six equally likely outcomes and one of them is a 6, so the probability is 1/6, about 16.7%.
+
+### math
+U: If I invest 1000 at 5% interest per year, how much will I have after two years with compound interest?
+A: After year one: 1000 x 1.05 = 1050. After year two: 1050 x 1.05 = 1102.50. You will have 1,102.50.
+
+### math
+U: What is 7 squared plus 3 cubed?
+A: 7 squared is 49 and 3 cubed is 27, so the sum is 49 + 27 = 76.
+
+### math
+U: What is a fraction? Give an example.
+A: A fraction represents part of a whole. It has a numerator on top, the number of parts you have, and a denominator below, the number of equal parts in the whole. For example 3/4 means three of four equal parts.
+
+### math
+U: What is the difference between mean and median?
+A: The mean is the sum of the values divided by how many there are. The median is the middle value when they are sorted. The median is less affected by extreme values: for 1, 2, 3, 100 the mean is 26.5 but the median is 2.5.
+
+### reasoning
+U: If all cats are animals and Tom is a cat, is Tom an animal?
+A: Yes. All cats are animals, and Tom is a cat, so Tom must be an animal.
+
+### reasoning
+U: Alice is taller than Bob, and Bob is taller than Carol. Who is the shortest?
+A: Carol is the shortest. Alice > Bob > Carol in height.
+
+### reasoning
+U: What comes next in the sequence 2, 4, 8, 16?
+A: 32. Each number is double the one before it.
+
+### reasoning
+U: What is heavier, a kilogram of feathers or a kilogram of iron?
+A: They weigh the same, one kilogram. The feathers just take up much more space.
+
+### reasoning
+U: I have two coins that add up to 30 cents, and one of them is not a nickel. What are the coins?
+A: A quarter and a nickel. One of them, the quarter, is not a nickel, so the statement is true.
+
+### reasoning
+U: Should I take an umbrella if the forecast says a 90 percent chance of rain?
+A: Yes. A 90 percent chance means rain is very likely, so an umbrella is a good idea.
+
+### reasoning
+U: If it takes 5 machines 5 minutes to make 5 widgets, how long would 100 machines take to make 100 widgets?
+A: 5 minutes. Each machine makes one widget in 5 minutes, so 100 machines make 100 widgets in the same 5 minutes.
+
+### reasoning
+U: Is it correct to say that correlation implies causation?
+A: No. Two things can move together without one causing the other. A hidden factor may drive both: ice cream sales and drowning both rise in summer because of hot weather, not because one causes the other.
+
+### code
+U: Write a Python function that adds two numbers.
+A: ```python
+def add(a, b):
+    return a + b
+
+print(add(2, 3))  # 5
+```
+
+### code
+U: Write a Python function to check if a number is even.
+A: ```python
+def is_even(n):
+    return n % 2 == 0
+```
+The % operator gives the remainder after division. If the remainder when dividing by 2 is 0, the number is even.
+
+### code
+U: How do I reverse a string in Python?
+A: Use slicing with a step of -1:
+```python
+s = "hello"
+print(s[::-1])  # olleh
+```
+
+### code
+U: How do I read a CSV file with pandas?
+A: ```python
+import pandas as pd
+
+df = pd.read_csv("data.csv")
+print(df.head())
+```
+`read_csv` loads the file into a DataFrame, and `head()` shows the first five rows.
+
+### code
+U: Write a Python loop that prints numbers 1 to 5.
+A: ```python
+for i in range(1, 6):
+    print(i)
+```
+`range(1, 6)` starts at 1 and stops before 6.
+
+### code
+U: What is a list comprehension? Show an example.
+A: A list comprehension builds a list in one line. This one makes the squares of 0 to 4:
+```python
+squares = [x * x for x in range(5)]
+print(squares)  # [0, 1, 4, 9, 16]
+```
+
+### code
+U: Write a Python function to count the words in a sentence.
+A: ```python
+def count_words(text):
+    return len(text.split())
+
+print(count_words("the quick brown fox"))  # 4
+```
+
+### code
+U: Explain what this code does:
+```python
+total = 0
+for n in [1, 2, 3]:
+    total += n
+print(total)
+```
+A: It starts with total set to 0, adds each number in the list to it one by one, and prints the result. The output is 6.
+
+### code
+U: What does this Python error mean: "IndexError: list index out of range"?
+A: You tried to access a list position that does not exist. For a list with three items, valid indexes are 0, 1 and 2, so `items[3]` causes this error. Check the list length with `len(items)` and make sure your index is smaller.
+
+### code
+U: What does "NameError: name 'x' is not defined" mean?
+A: Python found a name it does not know. Usually the variable was never assigned before use, or it has a spelling mistake, or it was defined in a different scope. Define the variable before using it, and check the spelling.
+
+### code
+U: What is the difference between a list and a tuple in Python?
+A: A list is mutable, so you can add, remove or change items, and it uses square brackets: `[1, 2, 3]`. A tuple is immutable, so it cannot be changed after creation, and it uses parentheses: `(1, 2, 3)`. Use tuples for fixed collections of values.
+
+### code
+U: What is a dictionary in Python?
+A: A dictionary stores key-value pairs and lets you look up a value by its key:
+```python
+ages = {"Ana": 31, "Ben": 27}
+print(ages["Ana"])  # 31
+```
+
+### code
+U: How do I sort a list of numbers in Python?
+A: ```python
+nums = [5, 2, 9, 1]
+print(sorted(nums))        # [1, 2, 5, 9], a new list
+nums.sort(reverse=True)    # sorts in place: [9, 5, 2, 1]
+```
+
+### code
+U: What is the difference between Git and GitHub?
+A: Git is a version control tool that tracks changes to your files on your computer. GitHub is a website that hosts Git repositories online, so people can share code and work together.
+
+### code
+U: Write a SQL query to get all customers from Spain.
+A: ```sql
+SELECT * FROM customers WHERE country = 'Spain';
+```
+
+### code
+U: What is an API?
+A: An API, or application programming interface, is a set of rules that lets one program talk to another. For example, a weather app can ask a weather service for a forecast through its API and get data back in a standard format.
+
+### code
+U: What is the difference between a function and a method?
+A: A function is a block of code you can call by name. A method is a function that belongs to an object or class, and it is called on that object, such as `"hello".upper()`.
+
+### data
+U: What is machine learning?
+A: Machine learning is a way of building programs that learn patterns from data instead of following hand-written rules. You give a model many examples, it adjusts itself to make good predictions, and then you use it on new data.
+
+### data
+U: What is the difference between supervised and unsupervised learning?
+A: In supervised learning the data has labels, such as house prices or spam tags, and the model learns to predict them. In unsupervised learning there are no labels, and the model finds structure on its own, such as groups of similar customers.
+
+### data
+U: What is overfitting?
+A: Overfitting happens when a model learns the training data too closely, including noise, so it performs well on that data but poorly on new data. You can reduce it with more data, a simpler model, regularisation, early stopping or cross-validation.
+
+### data
+U: What is a train/test split and why do we use one?
+A: You divide your data into a training set, used to fit the model, and a test set, held back to evaluate it. Because the model has never seen the test set, its score there estimates how it will perform on new data.
+
+### data
+U: What is cross-validation?
+A: Cross-validation splits the data into k parts. The model is trained on k-1 parts and tested on the remaining one, and this is repeated so each part is the test set once. The average score gives a more stable estimate of performance than a single split.
+
+### data
+U: What is data leakage?
+A: Data leakage is when information from outside the training data, such as the test set or the future, leaks into model training. It makes scores look better than they will be in real use. Fit scalers and imputers on the training data only, and avoid features that would not be known at prediction time.
+
+### data
+U: What is accuracy, precision and recall?
+A: Accuracy is the share of all predictions that are correct. Precision is the share of predicted positives that are truly positive. Recall is the share of true positives that the model found. For rare events, such as fraud, accuracy can be misleading, so precision and recall matter more.
+
+### data
+U: Why can accuracy be misleading on imbalanced data?
+A: If only 1 percent of cases are positive, a model that always predicts negative is 99 percent accurate but finds no positives. Use precision, recall, the F1 score or the area under the precision-recall curve instead.
+
+### data
+U: What is a confusion matrix?
+A: A table that compares predicted classes with actual classes. For two classes it shows true positives, false positives, true negatives and false negatives, and metrics like precision and recall come from those counts.
+
+### data
+U: What is the difference between classification and regression?
+A: Classification predicts a category, such as spam or not spam. Regression predicts a number, such as the price of a house.
+
+### data
+U: What is a neural network?
+A: A neural network is a model made of layers of simple units. Each unit takes numbers in, multiplies them by weights, adds them and applies a nonlinear function. Training adjusts the weights with gradient descent so that the output matches the target.
+
+### data
+U: What is gradient descent?
+A: Gradient descent is a method for minimising a loss function. At each step it computes the gradient, which points in the direction of steepest increase, and moves the parameters a small step the opposite way. The step size is the learning rate.
+
+### data
+U: What is a learning rate?
+A: The learning rate is the size of each update step in training. If it is too high, training can be unstable or diverge. If it is too low, training is slow and may stall.
+
+### data
+U: What is a transformer in machine learning?
+A: A transformer is a neural network architecture built around attention, which lets each token in a sequence look at and weigh all the other tokens. Transformers power most modern language models.
+
+### data
+U: What is a token in a language model?
+A: A token is a piece of text that the model reads, often a word or part of a word. A tokenizer splits text into tokens and maps each one to a number. For example, "unhappiness" may be split into "un", "happi" and "ness".
+
+### data
+U: How does a language model generate text?
+A: It reads the tokens so far and produces a probability for each possible next token. One token is chosen, added to the text, and the process repeats. A lower temperature makes the choice more predictable, and a higher one makes it more varied.
+
+### data
+U: What does temperature do when generating text?
+A: Temperature rescales the model's probabilities before sampling. Low values, near 0, make the most likely token dominate, which is more predictable. High values flatten the probabilities, which makes the output more varied but more likely to be odd.
+
+### data
+U: What is a hallucination in a language model?
+A: A hallucination is when a model produces fluent text that is false or invented, such as a made-up fact or source. It happens because the model predicts plausible text rather than looking facts up, so important claims should always be verified.
+
+### data
+U: What is the difference between pre-training and fine-tuning?
+A: Pre-training teaches a model general patterns by predicting the next token over a large amount of text. Fine-tuning then trains it on a smaller, targeted dataset, such as example conversations, so it behaves in a specific way, for example following instructions.
+
+### data
+U: What is a p-value?
+A: A p-value is the probability of seeing results at least as extreme as the ones observed if the null hypothesis were true. A small p-value, commonly below 0.05, suggests the data is hard to explain by chance alone. It is not the probability that the hypothesis is true.
+
+### data
+U: What is the difference between standard deviation and variance?
+A: Variance is the average squared distance from the mean. Standard deviation is its square root, so it is in the same units as the data and is easier to interpret.
+
+### data
+U: What is a normal distribution?
+A: A symmetric, bell-shaped distribution centred on its mean. About 68 percent of values fall within one standard deviation of the mean, 95 percent within two and 99.7 percent within three.
+
+### data
+U: How do I handle missing values in a dataset?
+A: First find out why they are missing. Then you can drop rows or columns if few are affected, fill with the mean, median or most common value, or use a model-based imputer. Add an indicator column if missingness itself carries information, and fit the imputer on the training data only.
+
+### data
+U: What is feature scaling and when is it needed?
+A: Feature scaling puts features on similar ranges, for example by standardising to zero mean and unit variance. It matters for models that use distances or gradients, such as k-nearest neighbours, SVMs and neural networks. Tree-based models do not need it.
+
+### data
+U: What is one-hot encoding?
+A: It turns a categorical column into several 0-1 columns, one per category. For colours red, green and blue, a red row becomes red=1, green=0, blue=0. This stops a model from treating categories as ordered numbers.
+
+### data
+U: What is the difference between a random forest and a single decision tree?
+A: A decision tree splits data with a series of questions and can overfit. A random forest trains many trees on random samples of the data and features and averages their predictions, which reduces variance and usually generalises better.
+
+### data
+U: What is regularisation?
+A: Regularisation adds a penalty for model complexity during training so the model does not overfit. L2 regularisation penalises large weights, and L1 pushes some weights to exactly zero.
+
+### data
+U: Which chart should I use to show a trend over time?
+A: A line chart. It shows how a value changes across time. Use a bar chart to compare categories and a histogram to show the distribution of one numeric variable.
+
+### data
+U: What is the difference between a bar chart and a histogram?
+A: A bar chart compares separate categories, and its bars have gaps. A histogram groups a numeric variable into ranges, and its bars touch to show the shape of the distribution.
+
+### data
+U: What is an outlier?
+A: An outlier is a value far from the others. It may be a data error or a real but rare event. Investigate before removing it, because it may be important.

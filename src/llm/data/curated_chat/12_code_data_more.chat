@@ -1,0 +1,491 @@
+### python
+U: How do I print "Hello, world" in Python?
+A: ```python
+print("Hello, world")
+```
+
+### python
+U: How do I get input from the user in Python?
+A: ```python
+name = input("What is your name? ")
+print("Hello,", name)
+```
+`input` always returns a string, so convert it with `int()` or `float()` if you need a number.
+
+### python
+U: How do I write an if statement in Python?
+A: ```python
+age = 20
+if age >= 18:
+    print("adult")
+else:
+    print("minor")
+```
+Indentation defines the block.
+
+### python
+U: How do I write a while loop?
+A: ```python
+count = 0
+while count < 3:
+    print(count)
+    count += 1
+```
+It repeats while the condition is true, so make sure the condition eventually becomes false.
+
+### python
+U: How do I define a function with a default argument?
+A: ```python
+def greet(name, greeting="Hello"):
+    return f"{greeting}, {name}!"
+
+print(greet("Ana"))            # Hello, Ana!
+print(greet("Ana", "Hi"))      # Hi, Ana!
+```
+
+### python
+U: How do I read a text file in Python?
+A: ```python
+with open("notes.txt", encoding="utf-8") as f:
+    text = f.read()
+print(text)
+```
+The `with` block closes the file automatically.
+
+### python
+U: How do I write to a file in Python?
+A: ```python
+with open("out.txt", "w", encoding="utf-8") as f:
+    f.write("Hello\n")
+```
+Mode "w" overwrites the file. Use "a" to append.
+
+### python
+U: How do I handle errors in Python?
+A: Use try and except:
+```python
+try:
+    n = int("abc")
+except ValueError:
+    print("Not a number")
+```
+
+### python
+U: What does the "if __name__ == '__main__':" line do?
+A: It runs the code beneath it only when the file is run directly, not when it is imported by another file. It lets one file be both a script and a module.
+
+### python
+U: How do I install a package in Python?
+A: Use pip in a terminal, preferably inside a virtual environment:
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install pandas
+```
+On Windows, activate with `.venv\Scripts\activate`.
+
+### python
+U: What is a virtual environment?
+A: A virtual environment is an isolated folder with its own Python packages, so different projects can use different versions without conflicts.
+
+### python
+U: How do I remove duplicates from a list in Python?
+A: ```python
+items = [3, 1, 3, 2, 1]
+unique = list(set(items))              # order is not kept
+ordered = list(dict.fromkeys(items))   # keeps first-seen order
+```
+
+### python
+U: How do I check if a key is in a dictionary?
+A: ```python
+d = {"a": 1}
+if "a" in d:
+    print(d["a"])
+print(d.get("b", 0))   # 0, the default when missing
+```
+
+### python
+U: How do I loop over a dictionary?
+A: ```python
+ages = {"Ana": 31, "Ben": 27}
+for name, age in ages.items():
+    print(name, age)
+```
+
+### python
+U: What does enumerate do?
+A: It gives you the index and the item as you loop:
+```python
+for i, fruit in enumerate(["apple", "pear"]):
+    print(i, fruit)   # 0 apple, then 1 pear
+```
+
+### python
+U: How do I join a list of strings?
+A: ```python
+words = ["a", "b", "c"]
+print(", ".join(words))  # a, b, c
+```
+
+### python
+U: How do I format a string with variables?
+A: Use an f-string:
+```python
+name, score = "Ana", 9.5
+print(f"{name} scored {score:.1f}")
+```
+
+### python
+U: What is the difference between == and is in Python?
+A: `==` checks whether two values are equal. `is` checks whether two names point to the very same object. Use `==` for comparing values and `is` mainly for `None`.
+
+### python
+U: What is a lambda function?
+A: A small anonymous function written in one line:
+```python
+square = lambda x: x * x
+print(square(4))  # 16
+```
+It is often used as a key when sorting, for example `sorted(words, key=lambda w: len(w))`.
+
+### python
+U: How do I create a class in Python?
+A: ```python
+class Dog:
+    def __init__(self, name):
+        self.name = name
+
+    def bark(self):
+        return f"{self.name} says woof"
+
+print(Dog("Rex").bark())
+```
+
+### python
+U: What is a decorator in Python?
+A: A decorator is a function that wraps another function to add behaviour, applied with the @ symbol. For example, `@functools.cache` stores results so repeated calls with the same arguments are fast.
+
+### python
+U: What is a generator in Python?
+A: A function that produces values one at a time using `yield`, instead of building a whole list in memory:
+```python
+def count_up(n):
+    for i in range(n):
+        yield i
+```
+
+### python
+U: How do I measure how long code takes to run?
+A: ```python
+import time
+
+start = time.perf_counter()
+sum(range(1_000_000))
+print(time.perf_counter() - start, "seconds")
+```
+For small snippets, the `timeit` module repeats the run for a steadier result.
+
+### python
+U: What is the difference between a shallow and a deep copy?
+A: A shallow copy copies the outer object but shares the inner objects. A deep copy duplicates everything, so changes to nested items do not affect the original. Use `copy.copy` and `copy.deepcopy`.
+
+### python
+U: Why does my Python code say "IndentationError"?
+A: Python uses indentation to define blocks. This error means a line is indented inconsistently, such as mixing tabs and spaces or missing an indent after a colon. Use four spaces everywhere.
+
+### python
+U: What does "TypeError: can only concatenate str (not "int") to str" mean?
+A: You tried to add a number to a string with `+`. Convert the number first: `"Age: " + str(age)`, or use an f-string: `f"Age: {age}"`.
+
+### python
+U: What does "KeyError" mean?
+A: You asked a dictionary for a key that is not in it. Check the spelling, test with `if key in d`, or use `d.get(key)`, which returns None when the key is missing.
+
+### python
+U: What does "ModuleNotFoundError" mean?
+A: Python cannot find the module you import. Install it with pip in the same environment you are running, and check the spelling and which Python is active.
+
+### pandas
+U: How do I select a column in pandas?
+A: ```python
+df["age"]            # one column, a Series
+df[["name", "age"]]  # several columns, a DataFrame
+```
+
+### pandas
+U: How do I filter rows in pandas?
+A: Use a boolean condition:
+```python
+adults = df[df["age"] >= 18]
+```
+Combine conditions with `&` and `|`, and put each in parentheses.
+
+### pandas
+U: How do I add a new column in pandas?
+A: ```python
+df["age_in_months"] = df["age"] * 12
+```
+
+### pandas
+U: How do I group and aggregate in pandas?
+A: ```python
+df.groupby("city")["salary"].mean()
+```
+This groups the rows by city and computes the average salary of each group.
+
+### pandas
+U: How do I find missing values in pandas?
+A: ```python
+df.isna().sum()
+```
+This shows the number of missing values per column. Use `df.dropna()` or `df.fillna(value)` to handle them.
+
+### pandas
+U: How do I merge two DataFrames in pandas?
+A: ```python
+merged = pd.merge(orders, customers, on="customer_id", how="left")
+```
+`how` can be "inner", "left", "right" or "outer", like SQL joins.
+
+### pandas
+U: How do I sort a DataFrame by a column?
+A: ```python
+df.sort_values("price", ascending=False)
+```
+
+### pandas
+U: How do I count the values in a column?
+A: ```python
+df["category"].value_counts()
+```
+
+### pandas
+U: How do I get a summary of a DataFrame?
+A: Use `df.info()` for column types and non-null counts, and `df.describe()` for statistics such as the mean, standard deviation and quartiles of numeric columns.
+
+### pandas
+U: How do I rename columns in pandas?
+A: ```python
+df = df.rename(columns={"old_name": "new_name"})
+```
+
+### pandas
+U: How do I convert a column to dates in pandas?
+A: ```python
+df["date"] = pd.to_datetime(df["date"])
+```
+After that you can use `df["date"].dt.year` and similar.
+
+### pandas
+U: How do I save a DataFrame to a CSV file?
+A: ```python
+df.to_csv("result.csv", index=False)
+```
+`index=False` avoids writing the row numbers as an extra column.
+
+### pandas
+U: What is the difference between loc and iloc?
+A: `loc` selects by label, such as the index name or column name. `iloc` selects by integer position. For example, `df.iloc[0]` is the first row, and `df.loc[:, "age"]` is the "age" column.
+
+### pandas
+U: What is the SettingWithCopyWarning in pandas?
+A: It warns that you may be modifying a copy of a slice rather than the original DataFrame. Avoid chained indexing such as `df[mask]["x"] = 1`. Use `df.loc[mask, "x"] = 1` instead.
+
+### pandas
+U: How do I handle a dataset that is too big for memory?
+A: Read it in chunks with `chunksize`, load only the columns you need with `usecols`, use smaller data types such as `category` or `float32`, store it in a compressed columnar format such as Parquet, or use a tool such as Dask or Polars.
+
+### sql
+U: What is SQL?
+A: SQL, or structured query language, is the standard language for working with relational databases. You use it to query, insert, update and delete data in tables.
+
+### sql
+U: Write a SQL query to count rows in a table named orders.
+A: ```sql
+SELECT COUNT(*) FROM orders;
+```
+
+### sql
+U: Write a SQL query for the average salary by department.
+A: ```sql
+SELECT department, AVG(salary) AS avg_salary
+FROM employees
+GROUP BY department;
+```
+
+### sql
+U: Write a SQL query to get the 5 most expensive products.
+A: ```sql
+SELECT name, price
+FROM products
+ORDER BY price DESC
+LIMIT 5;
+```
+
+### sql
+U: What is the difference between INNER JOIN and LEFT JOIN?
+A: An inner join returns only rows that have a match in both tables. A left join returns all rows from the left table, and fills in nulls where there is no match on the right.
+
+### sql
+U: What is the difference between WHERE and HAVING?
+A: `WHERE` filters individual rows before grouping. `HAVING` filters groups after aggregation, for example `HAVING COUNT(*) > 5`.
+
+### sql
+U: What is a primary key?
+A: A column, or set of columns, whose values uniquely identify each row in a table, such as a customer ID. It cannot be null or repeated.
+
+### sql
+U: What is a foreign key?
+A: A column that refers to the primary key of another table, linking the two. For example, an order's `customer_id` points to the customers table.
+
+### sql
+U: What is database normalisation?
+A: Organising tables to reduce duplicate data and avoid inconsistencies, usually by splitting data into related tables linked by keys. For example, store a customer's address once, not in every order row.
+
+### shell
+U: How do I list files in a folder in a Linux terminal?
+A: Use `ls`. Add `-l` for details and `-a` to show hidden files: `ls -la`.
+
+### shell
+U: How do I find a word in files using the terminal?
+A: ```bash
+grep -rn "word" .
+```
+This searches all files below the current folder and shows line numbers.
+
+### shell
+U: How do I see how much disk space is free?
+A: Run `df -h` for the file systems, and `du -sh *` to see the size of each item in the current folder.
+
+### git
+U: How do I create a Git repository?
+A: Run `git init` in the project folder. Then use `git add .` to stage files and `git commit -m "message"` to save a snapshot.
+
+### git
+U: How do I undo my last commit without losing the changes?
+A: Run `git reset --soft HEAD~1`. The commit is removed but the changes stay staged. Only do this for commits you have not pushed.
+
+### git
+U: What is a branch in Git?
+A: A branch is a separate line of development, so you can work on a feature without affecting the main code. When it is ready you merge it back.
+
+### git
+U: What does git pull do?
+A: It fetches the latest changes from the remote repository and merges them into your current branch.
+
+### data
+U: What is a DataFrame?
+A: A DataFrame is a two-dimensional table of data with labelled rows and columns, used in libraries such as pandas. Each column can have its own type.
+
+### data
+U: What is exploratory data analysis?
+A: Exploring a dataset before modelling: checking its size and types, missing values, distributions, outliers and relationships between variables, using summaries and charts. It helps you find problems and decide what to do next.
+
+### data
+U: What is a feature in machine learning?
+A: A feature is an input variable the model uses to make a prediction, such as a house's area or number of rooms. The thing to predict is called the target or label.
+
+### data
+U: What is feature engineering?
+A: Creating or transforming input variables to help a model learn, for example extracting the month from a date, combining two columns into a ratio, or encoding categories as numbers.
+
+### data
+U: What is the bias-variance trade-off?
+A: Bias is error from a model being too simple to capture the pattern, and variance is error from a model being too sensitive to the training data. Simple models have high bias and low variance, and complex ones the opposite. The goal is a balance that generalises well.
+
+### data
+U: What is hyperparameter tuning?
+A: Hyperparameters are settings you choose before training, such as the number of trees or the learning rate. Tuning tries different values, for example with grid or random search and cross-validation, and picks the best performing combination.
+
+### data
+U: What is k-means clustering?
+A: An unsupervised algorithm that groups data into k clusters. It places k centres, assigns each point to the nearest centre, moves each centre to the mean of its points, and repeats until the assignments stop changing.
+
+### data
+U: What is k-nearest neighbours?
+A: To predict a new point, find the k closest training points and take a majority vote for classification, or the average for regression. It needs no training but can be slow for large data and depends on feature scaling.
+
+### data
+U: What is linear regression?
+A: A model that predicts a number as a weighted sum of input features plus an intercept, with the weights chosen to minimise the squared error between predictions and actual values.
+
+### data
+U: What is logistic regression?
+A: Despite its name, it is a classification model. It computes a weighted sum of features and passes it through the sigmoid function to produce a probability between 0 and 1.
+
+### data
+U: What is a decision tree?
+A: A model that predicts by asking a sequence of yes or no questions about the features, following branches until it reaches a leaf with a prediction. It is easy to interpret but can overfit if it grows too deep.
+
+### data
+U: What is gradient boosting?
+A: An ensemble method that builds trees one after another, with each new tree trying to correct the errors of the previous ones. Libraries such as XGBoost and LightGBM are very strong on tabular data.
+
+### data
+U: What is the ROC curve and AUC?
+A: The ROC curve plots the true positive rate against the false positive rate across all classification thresholds. The area under it, AUC, is a score between 0.5 for random guessing and 1 for perfect ranking.
+
+### data
+U: What is the F1 score?
+A: The F1 score is the harmonic mean of precision and recall: 2 x precision x recall / (precision + recall). It is high only when both are high.
+
+### data
+U: What is RMSE?
+A: Root mean squared error. It is the square root of the average squared difference between predictions and actual values, in the same units as the target. It penalises large errors more than small ones.
+
+### data
+U: What is R-squared?
+A: R-squared is the share of the variance in the target explained by the model. It is 1 for a perfect fit and 0 for a model no better than predicting the mean. On new data it can be negative.
+
+### data
+U: What is PCA?
+A: Principal component analysis finds new axes, called components, along which the data varies most, and projects the data onto the first few. It reduces dimensions while keeping most of the information, which helps visualisation and removes redundant features.
+
+### data
+U: What is a baseline model and why use one?
+A: A baseline is a simple model, such as predicting the mean or the most common class, that sets a minimum standard. If a complex model barely beats it, the added complexity may not be worth it.
+
+### data
+U: What is a time series?
+A: A sequence of observations ordered in time, such as daily sales. Typical features are trend, seasonality and noise. Validation must respect time order, so train on the past and test on the future.
+
+### data
+U: Why should I not shuffle a time series before splitting?
+A: Shuffling puts future data into the training set, so the model sees information it would not have in real use. That inflates the scores. Split by time instead.
+
+### data
+U: What is an embedding?
+A: A list of numbers, a vector, that represents something such as a word, sentence or image so that similar items are close to each other. Embeddings let models compare meaning with measures such as cosine similarity.
+
+### data
+U: What is cosine similarity?
+A: A measure of how similar two vectors are by the angle between them: 1 means the same direction, 0 means unrelated, and -1 means opposite. It ignores vector length.
+
+### data
+U: What is retrieval-augmented generation?
+A: RAG searches a collection of documents for passages relevant to a question and gives them to a language model along with the question, so the answer can be based on those passages. It keeps knowledge up to date without retraining the model.
+
+### data
+U: What is the attention mechanism?
+A: Attention lets a model compute, for each token, a weighted mix of the other tokens, with larger weights for the more relevant ones. It lets the model relate words that are far apart in a text.
+
+### data
+U: What is a loss function?
+A: A loss function measures how wrong the model's predictions are, as a single number. Training adjusts the model to make the loss smaller. Examples are mean squared error for regression and cross-entropy for classification.
+
+### data
+U: What is batch size?
+A: The number of training examples the model processes before it updates its weights. Larger batches give smoother gradients and use hardware efficiently but need more memory.
+
+### data
+U: What is an epoch?
+A: One full pass over the entire training dataset. Training usually runs for many epochs.
+
+### data
+U: What is dropout?
+A: A regularisation technique in which a random share of neurons is switched off during each training step, so the network cannot rely on any single neuron. It is turned off when making predictions.
+
+### data
+U: What is perplexity for a language model?
+A: Perplexity is the exponential of the average cross-entropy loss per token. It can be read as how many equally likely tokens the model is choosing between at each step, so lower is better.

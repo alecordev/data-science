@@ -15,6 +15,10 @@ A personal collection of sample datasets, data science learning notebooks and re
 - Give each topic its own `##` section and add it to the contents list. If a topic is already covered, update or correct that section instead of duplicating it.
 - If an interaction produces no new data science knowledge, leave the file unchanged.
 
+## Git and GitHub identity (required)
+
+When running `git` or `gh` commands, always act as the repo owner using the credentials already configured on the machine (git `user.name`/`user.email`, the active `gh` login). Do not set or switch to any other user, author, token or account, and do not override identity with `-c`, `--author` or environment variables.
+
 ## Layout
 
 | Path | Contents |
@@ -84,7 +88,8 @@ Other data next to code: `src/examples/fraud_detection/fraud_detection_data.csv`
 | PyTorch | `torching/pytorch_for_iris.py` | Class weights, early stopping, k-fold |
 | Matplotlib | `matplotlib/` | Subplots, dates, stack plot, VIX regimes, California housing, `animations/` |
 | LLM / LangChain | `llm/src/` | Chains, retrieval (FAISS), agents, Tavily search |
-| GPT from scratch | `llm/v1/` | Own uv project (`README.md` there). Base text-prediction model plus chat fine-tune, CPU or CUDA. `download_reference.py` fetches ~40 MB of Gutenberg books into `raw_docs/`; `synthetic_docs/` holds 100 tracked AI-written markdown articles (`*-ai-generated.md`); `raw_docs/`, `docs/` and `artifacts/` are git-ignored. Scripts resolve paths from the file, so run from anywhere |
+| GPT from scratch | `llm/v1/`, `llm/v2/`, `llm/v3/`, `llm/data/` | `v1`, `v2` and `v3` are independent uv projects (each has a `README.md` and `RUNBOOK.md`): a base text-prediction model plus a chat fine-tune, CPU or CUDA. `v3` is `v2` plus simple RAG: `rag_prep.py` (documents to `rag/chunks.jsonl`), `rag_index.py` (to a git-ignored `rag/rag.sqlite` with vectors, `hash` or `minilm` embedder), `rag_search.py`, `rag_eval.py`, and `inference.py --rag`; `make_sft.py` there adds the grounded prompt format the chat model needs. `v1` is the small book-corpus version, kept as is; `v2` adds streamed FineWeb-Edu and Wikipedia (`download_web.py`), a ~40M-parameter `gpu_large` preset and public instruction data (`make_sft.py`). `llm/data/` is shared: `synthetic_docs/` (tracked AI-written markdown, `*-ai-generated.md`: 100 short articles plus 70 chapters of five books: communication, thinking, everyday handbook, stories and dialogues, writing) and `synthetic_books/` (those books consolidated by `build_book.py`; not read by the pipelines, to avoid double-counting), `curated_chat/` (tracked, hand-written `.chat` conversations, ~1,000 in 14 files, read by `v2/make_sft.py`; format: `###` starts a block, `U:`/`A:` start turns), plus git-ignored `raw_docs/` (Gutenberg), `web/` and `instructions`. Models, tokens and chat data are git-ignored. Scripts resolve paths from the file, so run from anywhere |
+| Embedding model | `llm/embedding_model/` | Own sentence-embedding model trained from scratch (contrastive: sentence↔passage, title↔passage, question↔answer) on `llm/data/`; `prepare.py`, `train.py` (**GPU only**, refuses to run on CPU), `embed.py`, `eval_retrieval.py`. Untrained so far; `v3/rag_index.py --embedder own` uses it. Never train on the dev machine (no GPU) |
 | NER API | `models/ner/` | FastAPI and spaCy service, `POST /ner-service` |
 | Synthetic data | `synthethic_data_generators/data_generator.py` | Reusable generators: mixed-type frame, classification, regression, imbalanced, overlap, noise |
 

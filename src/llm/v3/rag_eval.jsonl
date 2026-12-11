@@ -1,0 +1,53 @@
+{"question": "Why is the Amazon rainforest important for the climate?", "doc": "geography-02-the-amazon-rainforest"}
+{"question": "What causes earthquakes and volcanoes around the Pacific?", "doc": "geography-01-plate-tectonics-and-the-ring-of-fire"}
+{"question": "How big is the Sahara and what is its climate like?", "doc": "geography-03-the-sahara-desert"}
+{"question": "Why does the monsoon bring rain to the Himalaya region?", "doc": "geography-04-the-himalaya-and-the-monsoon"}
+{"question": "What happened to the Aral Sea?", "doc": "geography-15-water-scarcity-and-the-aral-sea"}
+{"question": "How did the Dutch reclaim land from the sea?", "doc": "geography-16-the-netherlands-and-land-reclamation"}
+{"question": "Why did the Western Roman Empire fall?", "doc": "history-01-fall-of-the-western-roman-empire"}
+{"question": "How did Gutenberg's printing press change Europe?", "doc": "history-02-gutenberg-and-the-printing-press"}
+{"question": "What started the French Revolution?", "doc": "history-05-causes-and-course-of-the-french-revolution"}
+{"question": "How many people died in the Black Death?", "doc": "history-06-the-black-death"}
+{"question": "How did the Mongols build such a large empire?", "doc": "history-07-the-mongol-empire"}
+{"question": "What was the Cuban Missile Crisis and how did it end?", "doc": "history-12-the-cuban-missile-crisis"}
+{"question": "When did the Ottomans conquer Constantinople?", "doc": "history-15-the-fall-of-constantinople-1453"}
+{"question": "How did Athenian democracy work?", "doc": "history-17-athenian-democracy"}
+{"question": "What is the Socratic method?", "doc": "philosophy-01-the-socratic-method"}
+{"question": "What does Plato's allegory of the cave mean?", "doc": "philosophy-02-platos-allegory-of-the-cave"}
+{"question": "What is utilitarianism?", "doc": "philosophy-04-utilitarianism"}
+{"question": "What is Kant's categorical imperative?", "doc": "philosophy-05-kants-categorical-imperative"}
+{"question": "What did Descartes mean by I think, therefore I am?", "doc": "philosophy-06-descartes-and-the-cogito"}
+{"question": "What is the trolley problem?", "doc": "philosophy-14-the-trolley-problem"}
+{"question": "How does Karl Popper decide whether a theory is scientific?", "doc": "philosophy-13-poppers-falsifiability"}
+{"question": "How does human memory work?", "doc": "psychology-01-how-memory-works"}
+{"question": "What are cognitive biases like anchoring and confirmation bias?", "doc": "psychology-02-cognitive-biases"}
+{"question": "What is the difference between classical and operant conditioning?", "doc": "psychology-03-classical-and-operant-conditioning"}
+{"question": "Why do we need sleep and what is the circadian rhythm?", "doc": "psychology-04-sleep-and-circadian-rhythms"}
+{"question": "What is attachment theory in child development?", "doc": "psychology-06-attachment-theory"}
+{"question": "How do habits form in the brain?", "doc": "psychology-11-how-habits-form"}
+{"question": "What is the replication crisis in psychology?", "doc": "psychology-15-the-replication-crisis"}
+{"question": "How does photosynthesis turn light into sugar?", "doc": "science-01-photosynthesis"}
+{"question": "How is DNA copied when a cell divides?", "doc": "science-02-dna-structure-and-replication"}
+{"question": "What are Newton's three laws of motion?", "doc": "science-04-newtons-laws-of-motion"}
+{"question": "What do the laws of thermodynamics say about entropy?", "doc": "science-06-the-laws-of-thermodynamics"}
+{"question": "How do vaccines train the immune system?", "doc": "science-09-the-immune-system-and-vaccines"}
+{"question": "How does carbon dioxide cause global warming?", "doc": "science-10-the-greenhouse-effect-and-climate-change"}
+{"question": "What is time dilation in special relativity?", "doc": "science-11-special-and-general-relativity"}
+{"question": "How do stars live and die?", "doc": "science-14-the-life-cycle-of-stars"}
+{"question": "How does the heart pump blood around the body?", "doc": "science-16-the-heart-and-circulation"}
+{"question": "How does the internet send data between computers?", "doc": "technology-01-how-the-internet-works"}
+{"question": "How does a CPU run instructions?", "doc": "technology-02-how-a-cpu-executes-instructions"}
+{"question": "How does public key encryption work?", "doc": "technology-03-public-key-cryptography"}
+{"question": "What is a JOIN in a relational database?", "doc": "technology-04-relational-databases-and-sql"}
+{"question": "How does GPS find my position?", "doc": "technology-05-how-gps-works"}
+{"question": "What is overfitting in machine learning?", "doc": "technology-06-machine-learning-basics"}
+{"question": "What is a git branch and how do I merge it?", "doc": "technology-07-version-control-with-git"}
+{"question": "How do solar panels produce electricity?", "doc": "technology-08-solar-photovoltaics"}
+{"question": "Why do lithium-ion batteries lose capacity over time?", "doc": "technology-09-lithium-ion-batteries"}
+{"question": "How do I spot a phishing email and choose a safe password?", "doc": "technology-17-phishing-and-password-security"}
+{"question": "How can I estimate a number I do not know, like a Fermi problem?", "doc": "thinking-03-estimation-and-fermi-problems"}
+{"question": "How do I convert units and calculate rates?", "doc": "thinking-04-units-rates-and-conversions"}
+{"question": "How do I judge whether a claim is backed by evidence?", "doc": "thinking-12-checking-claims-and-evidence"}
+{"question": "How do I listen well in a conversation?", "doc": "communication-02-listening"}
+{"question": "How should I write a clear email at work?", "doc": "communication-10-channels-email-chat-meetings"}
+{"question": "What is a safe way to handle raw chicken in the kitchen?", "doc": "everyday-02-cooking-and-kitchen-safety"}

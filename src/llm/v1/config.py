@@ -5,8 +5,9 @@ from pathlib import Path
 import torch
 
 ROOT = Path(__file__).resolve().parent
-RAW_DOCS = ROOT / "raw_docs"            # input: txt / md / html
-SYNTHETIC_DOCS = ROOT / "synthetic_docs"  # AI-written markdown (tracked); also fed to preprocessing
+SHARED_DATA = ROOT.parent / "data"      # shared by v1 and v2: src/llm/data/
+RAW_DOCS = SHARED_DATA / "raw_docs"     # input: txt / md / html (Gutenberg books, git-ignored)
+SYNTHETIC_DOCS = SHARED_DATA / "synthetic_docs"  # AI-written markdown (tracked); also fed to preprocessing
 DOCS = ROOT / "docs"                  # cleaned plaintext used for training
 SFT_DIR = ROOT / "sft"                  # chat examples (JSONL)
 ARTIFACTS = ROOT / "artifacts"
