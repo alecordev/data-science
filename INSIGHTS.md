@@ -17,6 +17,7 @@ Knowledge, insights and technical answers about data science.
 - [Training a small language model: stages, data and scale](#training-a-small-language-model-stages-data-and-scale)
 - [Common upgrades to a small GPT-style model](#common-upgrades-to-a-small-gpt-style-model)
 - [Why JSONL is so widely used for ML data](#why-jsonl-is-so-widely-used-for-ml-data)
+- [Byte-pair encoding (BPE): merge rules](#byte-pair-encoding-bpe-merge-rules)
 
 ## Is deep learning the best known model for the Iris dataset?
 
@@ -319,6 +320,10 @@ These points come from general knowledge, not from measurements.
 
 A chat model is therefore a base model plus a further training stage, not a different architecture.
 
+**Instruction-following versus chat.** Instruction tuning trains on single prompt and response pairs ("Summarise this", "Translate that"). A chatbot is the same technique with multi-turn conversations in a role-marked template, so the model also learns to use earlier turns, ask for clarification and keep a consistent style. Mechanically both are SFT with loss on the response tokens, and the difference is in the data format and coverage. Both are fine-tuning of a base model that otherwise only continues text. Model names follow this: "base" (or "pretrained") is the next-token predictor, while "instruct" and "chat" both mean a fine-tuned version, and the two labels overlap heavily. Some releases ship a separate "-instruct" and "-chat" variant, but today one model is usually trained on both kinds of data and sold under either name. Fine-tuned variants differ from each other by training data and template, not by architecture, and a base model is typically the better starting point for further custom fine-tuning because it has not yet been steered toward one style. A base model can be coaxed into answering by a prompt that looks like a transcript or by a few worked examples in the prompt, but this is unreliable, and fine-tuning makes the behaviour dependable. An instruction-tuned model works as a basic chatbot for one-shot questions. Multi-turn ability needs multi-turn examples, and the system prompt, memory of earlier turns and tools are features of the application around the model, not of the weights.
+
+**Tokenizer and embeddings are different things.** The tokenizer is trained once, beforehand, as a separate step on raw text (merge rules, no neural network), and it is then frozen. The token embedding is a lookup table inside the model, one learned vector per token id, initialised randomly and trained together with the rest of the weights by next-token prediction. It is not computed as a separate preprocessing step. Standalone sentence-embedding models (used for search and RAG) are a different kind of model with a different training objective.
+
 ### Components of a minimal decoder-only transformer
 
 Token embedding, positional information (learned or rotary), a stack of blocks each with causal self-attention and an MLP (with residual connections and layer normalization), and a final linear layer to vocabulary logits. The causal mask stops a position attending to later tokens. Weight tying of the input embedding and output layer saves parameters.
@@ -338,6 +343,15 @@ Token embedding, positional information (learned or rotary), a stack of blocks e
 - Fine-tuning an existing pretrained model usually gives a far more capable result than training from scratch with the same effort.
 
 ### Embeddings and retrieval are separate from language-model training
+
+**Three kinds of embedder for retrieval.**
+- **Hashed TF-IDF (random projection):** each word (and word pair) gets a fixed pseudo-random +1/-1 vector derived from a hash, and a text's vector is the sum of its terms' vectors weighted by TF-IDF, then normalised. This compresses a sparse TF-IDF vector into a fixed number of dimensions. There is no training and no download, and results are exactly reproducible. It matches on shared words, so it works for keyword-style questions but does not know that "car" and "automobile" are related.
+- **Pretrained sentence-embedding model (for example all-MiniLM-L6-v2, 384 dimensions):** a small transformer trained by others on large amounts of text pairs, so that texts with similar meaning get nearby vectors. It handles synonyms and paraphrase, and it runs on a CPU. It needs a one-time download of roughly 90 MB.
+- **A model you train yourself:** the same idea as the pretrained one, but trained on your own data. With little data and compute it usually retrieves worse than a pretrained model, and its value is control, specialisation or learning.
+
+Cosine-similarity score scales differ between embedders, so the minimum score used to accept a retrieved passage must be tuned per embedder.
+
+**When an embedding model is needed.** A language model does not need one to be trained or to chat. An embedding model is needed whenever text must be compared by meaning: retrieval for RAG, semantic search, deduplication, clustering, classification with few labels, and recommendations. RAG is the most common reason, but not the only one. Training your own is rarely necessary, because small pretrained embedding models (for example MiniLM-class models) work well and run on a CPU. Training one from scratch mainly makes sense for learning, for a specialised domain or language, or for tight control over the data. A cheap hashed bag-of-words embedding is a workable baseline for exact-keyword-heavy text.
 
 A vector store (such as Postgres with pgvector) holds embeddings of document chunks for similarity search. It supports retrieval-augmented generation (RAG): the relevant chunks are retrieved at question time and put in the prompt. It does not change the model weights and is not part of next-token training. RAG is the usual way to make a model answer from private documents, because it keeps knowledge updatable and cites sources, whereas training on documents mainly teaches style and may produce false statements. A brute-force scan over a small number of vectors is fast enough without an index; approximate indexes such as HNSW matter at larger scale.
 
@@ -484,4 +498,31 @@ JSONL (JSON Lines, also called NDJSON) stores one complete JSON object per line.
 - **Convention and ecosystem.** Hugging Face Datasets, OpenAI and other fine-tuning APIs, batch inference APIs and many public corpora use it, so it is the default interchange format.
 
 Trade-offs: it is row-oriented and text-based, so it is larger and slower to scan than columnar formats like Parquet, with no schema enforcement and no fast column selection or random access. For large analytics or training pipelines, data is often converted to Parquet or to pre-tokenised binary arrays after the JSONL stage. Reading it requires only a loop, `for line in f: json.loads(line)`, and blank lines or stray trailing commas are errors. The format is not a single valid JSON document.
+
+## Byte-pair encoding (BPE): merge rules
+
+BPE builds a subword vocabulary by repeatedly merging the most frequent adjacent pair of symbols. The output of training is an ordered list of **merge rules** plus the vocabulary they create. It is a counting procedure, not a neural network. The example below was worked by hand.
+
+**Training**
+1. Start with a base alphabet: single characters, or in byte-level BPE the 256 possible byte values, so any text can be encoded and nothing is "unknown".
+2. Split every word in the training text into base symbols and count how often each word occurs.
+3. Count every adjacent pair of symbols across the corpus, weighted by word frequency.
+4. Merge the most frequent pair into one new symbol, record the rule (for example `e + s → es`), and replace it everywhere.
+5. Repeat steps 3 and 4 until the vocabulary reaches the target size. Vocabulary size is the base alphabet plus the number of merges.
+
+**Worked example.** Words: `low` ×5, `lowest` ×2, `newest` ×6, `widest` ×3, each split into characters.
+- The pairs `e s` and `s t` tie at 11. Taking `e s` first gives rule 1: `e + s → es`.
+- Now `es t` occurs 11 times, giving rule 2: `es + t → est`.
+- Now `w est` occurs 8 times (2 in `lowest`, 6 in `newest`), giving rule 3: `w + est → west`.
+- Later merges build `lo`, `low`, and so on. Frequent words become one token and rare words stay as several pieces.
+
+**Encoding new text.** Split the word into base symbols, then apply the learned rules in the order they were learned. The order matters. A word never seen in training, such as `lowest` encoded by a tokenizer that only learned `low` and `est`, still encodes because it falls back to smaller known pieces, down to single characters or bytes.
+
+**Practical points**
+- Common words become single tokens and rare words split into subwords, so sequences are shorter than character-level and there is no out-of-vocabulary problem.
+- Vocabulary size is a trade-off. A larger vocabulary gives shorter sequences but a bigger embedding table, and rare tokens get little training signal. A small model with a small corpus suits a vocabulary of several thousand to tens of thousands of tokens.
+- Tokenizers usually pre-split text with a pattern (words, numbers, punctuation, whitespace) so merges don't cross word boundaries. A space is often attached to the start of the following word.
+- Special tokens (end of text, chat role markers) are added outside the merge process and are never split.
+- The tokenizer is trained once on a text sample and then frozen. Changing it changes every token id, so a model must be trained with the same tokenizer it will use at inference.
+- Related methods are WordPiece (picks merges by likelihood rather than raw frequency) and the Unigram model (starts large and prunes).
 
