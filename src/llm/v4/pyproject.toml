@@ -1,0 +1,28 @@
+[project]
+name = "llm-v4"
+version = "0.1.0"
+description = "From-scratch GPT v4: v3 with a modern architecture (RoPE, RMSNorm, SwiGLU, grouped-query attention), cleaner data and an answer-quality evaluation"
+requires-python = ">=3.10"
+dependencies = [
+    "torch",        # Windows: CUDA wheel via [tool.uv.sources]; Linux: PyPI (CUDA build)
+    "tokenizers",
+    "numpy",
+    "datasets",     # streaming FineWeb-Edu, Wikipedia and instruction sets from Hugging Face
+]
+
+# Windows PyPI torch is CPU-only, so take the CUDA 13.0 build from the PyTorch index
+# (works with drivers reporting CUDA 13.0+). Linux uses PyPI, whose default wheel is CUDA.
+# macOS also uses PyPI (CPU/MPS). Without a GPU, any build still runs on CPU.
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu130", marker = "sys_platform == 'win32'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[project.optional-dependencies]
+# Better retrieval embeddings (all-MiniLM-L6-v2). Without it, rag_index.py --embedder hash needs no download.
+rag = ["sentence-transformers"]
