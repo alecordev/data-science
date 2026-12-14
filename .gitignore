@@ -188,5 +188,10 @@ src/llm/v3/sft/
 src/llm/v3/artifacts/
 src/llm/v3/.venv/
 src/llm/v3/rag/
+src/llm/v4/sft/
+src/llm/v4/artifacts/
+src/llm/v4/.venv/
+src/llm/v4/rag/
+src/llm/v4/eval_results/
 src/llm/embedding_model/artifacts/
 src/llm/embedding_model/.venv/

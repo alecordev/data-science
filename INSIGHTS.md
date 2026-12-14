@@ -15,6 +15,8 @@ Knowledge, insights and technical answers about data science.
 - [Can deep learning match or beat GBDT on any task?](#can-deep-learning-match-or-beat-gbdt-on-any-task)
 - [Embedding models: training and evaluation](#embedding-models-training-and-evaluation)
 - [Training a small language model: stages, data and scale](#training-a-small-language-model-stages-data-and-scale)
+- [Common upgrades to a small GPT-style model](#common-upgrades-to-a-small-gpt-style-model)
+- [Why JSONL is so widely used for ML data](#why-jsonl-is-so-widely-used-for-ml-data)
 
 ## Is deep learning the best known model for the Iris dataset?
 
@@ -89,6 +91,10 @@ Setup: a stratified 60/20/20 train, validation and test split (154 test rows), z
 
 - **Early stopping:** track the loss on validation data after each epoch, save a copy of the best weights and stop after a set number of epochs without improvement (the patience). Restore the best weights afterwards. `copy.deepcopy(model.state_dict())` takes the copy; without it, the saved values keep changing as training continues.
 - **Test data:** it must play no part in choosing when to stop. That is the job of the validation data.
+- **When it is the right tool:** early stopping is standard for small or medium datasets that are passed over many times, where the validation loss turns upward once the model starts memorizing. It is also a cheap form of regularization and saves compute.
+- **Large language model pretraining usually does not use it.** Training is a fixed budget of steps with a warmup and a decaying learning rate (often cosine to about 10% of the peak). Each batch is new text, so a single pass or fewer than a few passes over the data rarely overfits. The validation loss normally keeps falling until the end, and the learning-rate decay in the last stretch produces much of the final gain. Stopping early on a plateau mid-schedule, while the rate is still high, would cut that gain off.
+- **What replaces it:** evaluate periodically, keep the checkpoint with the lowest validation loss, and read the loss curve afterwards. If the training loss keeps falling while the validation loss rises, the data has been repeated too often.
+- **Where it does matter for language models:** fine-tuning on a small instruction set for several epochs overfits quickly, and a plateau or rise in validation loss is a real stopping signal. Patience-based stopping also interacts badly with a decaying learning rate, because a plateau at a high rate can still improve later in the schedule.
 - **Dropout:** randomly switches off neurons during training to reduce overfitting. `model.train()` turns it on and `model.eval()` turns it off. `torch.no_grad()` is separate: it only stops gradient tracking.
 
 ## Weekly food demand data: modelling challenges
@@ -448,3 +454,34 @@ These points come from general knowledge, not from measurements.
 - Add examples where evidence shows a gap: read a few dozen replies from the trained model, group the failures by behaviour (refusals, uncertainty, format following, follow-up questions, answering from a passage), and write more of those. More of what already works adds little.
 - Multi-turn data is usually the thinnest part, and context-dependent follow-ups (pronouns, "make it shorter", corrections) are what small models fail at first.
 - Keep a separate set of test prompts that is never trained on, so that an improvement in replies is real and not memorised wording.
+
+## Common upgrades to a small GPT-style model
+
+- **Architecture (cheap, well tested):** rotary position embeddings (RoPE) in place of learned absolute positions, which also helps when generating or evaluating at a length different from training; RMSNorm in place of LayerNorm; SwiGLU feed-forward blocks in place of GELU; grouped-query attention to shrink the key/value cache. Gains at tens of millions of parameters are modest but consistent, and they match what current open models use.
+- **Data usually matters more than architecture at this scale.** A common target is roughly 20 training tokens per parameter (the compute-optimal ratio), and small models keep improving well past it (several hundred tokens per parameter), because inference cost depends on size, not on how long training ran. Deduplication and quality filtering of web text also give large gains.
+- **Preference tuning:** after supervised fine-tuning, direct preference optimization (DPO) trains on pairs of a preferred and a rejected answer, with no separate reward model. It can reduce rambling, refusals that are not needed and made-up answers, but it needs good pairs, and a very small model can lose fluency if it is pushed too hard.
+- **Making answers verifiable:** evaluating a chat model against a fixed set of prompts with a rubric or a held-out answer key shows whether a change helped; validation loss alone does not measure instruction following or faithfulness to retrieved text.
+- **Retrieval upgrades:** combining keyword search (BM25) with vector search, then re-ranking the top candidates, usually beats vectors alone; chunk size and overlap and a refusal threshold for off-topic questions matter as much as the embedding model.
+- **Longer context:** the cost of attention grows with the square of the length, so extending context means more memory per step; RoPE scaling and training a short continuation at the longer length are the usual route.
+- **How RoPE works:** each pair of features in a query or key vector is rotated by an angle proportional to the token's position (with a different frequency for each pair). The dot product of a rotated query and key then depends only on the difference between their positions, so attention is relative by construction. It adds no trained parameters and is applied to queries and keys only, not values.
+- **SwiGLU sizing:** a gated feed-forward layer has three weight matrices instead of two, so its hidden width is usually set to about 8/3 of the model width (instead of 4x) to keep the parameter count equal.
+- **Grouped-query attention and the KV cache:** during generation a model keeps every past token's keys and values in a cache so it does not recompute them; the cache size scales with the number of key/value heads. Sharing key/value heads across groups of query heads shrinks that cache several times over, with a small quality cost. Without a cache (recomputing the whole sequence for every new token), the saving does not appear at inference.
+- **Changing several things at once:** a new model that changes the architecture, the data and the evaluation together cannot say which change helped. Attributing a gain needs runs that change one factor at a time, and a few prompts' difference between two runs is within noise when the test set has about a hundred prompts.
+- **Rule-based answer checks:** matching required and forbidden phrases in greedy-decoded replies is cheap and repeatable, but it fails correct answers worded differently and passes lucky matches; it is best used to compare models on identical prompts, with the replies read by a person. Prompts that also occur in the training data measure memorisation, so score unseen prompts separately.
+- **Faster training:** `torch.compile`, bf16, FlashAttention-style fused attention, and packing several short documents into one sequence (with attention masked between them) raise tokens per second on a GPU.
+
+## Why JSONL is so widely used for ML data
+
+JSONL (JSON Lines, also called NDJSON) stores one complete JSON object per line. It dominates dataset exchange for LLM and NLP work for several practical reasons:
+
+- **Streaming and constant memory.** A reader can process one line at a time, so a multi-gigabyte file never has to fit in RAM. A single big JSON array must be parsed whole (or with a special streaming parser) before any record is usable.
+- **Append-friendly.** New records are added by writing a line. Concatenating files is just `cat`, and splitting is `split`, `head` or `tail`. Shuffling, sampling and sharding work with ordinary line tools.
+- **Fault tolerant.** A crash mid-write corrupts at most the last line. A truncated JSON array is invalid as a whole.
+- **Nested, variable-shape records.** Fields can be lists or objects, such as a chat as a list of `{"role", "content"}` messages, and records may have different keys. CSV forces flat, fixed columns and has awkward quoting and escaping for text containing commas, quotes and newlines.
+- **Text-safe.** JSON escapes newlines inside strings, so each record stays on one line even when the text is multi-paragraph. This is the key property for language data.
+- **Self-describing and universal.** Keys travel with each record, every language has a JSON parser, and the files are human-readable, diff-able and `grep`-able. That makes them easy to inspect and debug.
+- **Compresses well.** Repeated keys compress strongly, so `.jsonl.gz` or `.jsonl.zst` is common, and many tools read it directly.
+- **Convention and ecosystem.** Hugging Face Datasets, OpenAI and other fine-tuning APIs, batch inference APIs and many public corpora use it, so it is the default interchange format.
+
+Trade-offs: it is row-oriented and text-based, so it is larger and slower to scan than columnar formats like Parquet, with no schema enforcement and no fast column selection or random access. For large analytics or training pipelines, data is often converted to Parquet or to pre-tokenised binary arrays after the JSONL stage. Reading it requires only a loop, `for line in f: json.loads(line)`, and blank lines or stray trailing commas are errors. The format is not a single valid JSON document.
+
