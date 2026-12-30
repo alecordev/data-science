@@ -22,7 +22,7 @@ faiss-gpu==1.7.2
 langchainhub==0.1.15
 
 
-sentencepiece==0.1.99
+sentencepiece==0.2.1
 nltk==3.8.1
 spacy==3.5.3
 prophet==1.1.2
